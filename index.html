@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RECTA Jasa Website</title>
+<meta name="description" content="RECTA membuat website, katalog pesan via WhatsApp, dan sistem pendataan untuk pondok pesantren dan UMKM.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%230B1B3A'/%3E%3Cpath transform='translate(309.9 690) scale(0.62 -0.62)' d='M420 0 274 265H233V0H62V702H349Q432 702 490.5 673Q549 644 578 593.5Q607 543 607 481Q607 411 567.5 356Q528 301 451 278L613 0ZM233 386H339Q386 386 409.5 409Q433 432 433 474Q433 514 409.5 537Q386 560 339 560H233Z' fill='%23fff'/%3E%3Crect x='262' y='760' width='500' height='34' fill='%231F5BFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Rencana: satu dunia biru (navy + biru listrik), layout kolom tunggal di HP, dua kolom di layar lebar. */
+:root{
+  --ink:#0B1B3A;
+  --blue:#1F5BFF;
+  --blue-deep:#0F2F8F;
+  --sky:#E8EFFF;
+  --paper:#F6F8FD;
+  --line:#D7DFF0;
+  --muted:#51607F;
+  --white:#FFFFFF;
+  --display:"Sora","Segoe UI",system-ui,sans-serif;
+  --body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(1.6rem,4.5vw,2.2rem);letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid transparent;font-size:1rem;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--blue);color:var(--white)}
+.btn-primary:hover{background:var(--blue-deep)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--white)}
+
+/* Navigasi */
+header{position:sticky;top:0;z-index:10;background:rgba(246,248,253,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:.14em;text-decoration:none}
+.mark{width:38px;height:38px;display:block;flex:none}
+.logo span{color:var(--blue)}
+.nav ul{display:none;list-style:none;padding:0;gap:26px}
+.nav ul a{text-decoration:none;font-weight:500;color:var(--muted)}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn{padding:9px 16px;font-size:.92rem}
+@media(min-width:760px){.nav ul{display:flex}}
+
+/* Hero */
+.hero{padding:44px 0 56px}
+.hero-grid{display:grid;gap:36px;align-items:center}
+.tag{display:inline-block;background:var(--sky);color:var(--blue-deep);font-weight:600;font-size:.85rem;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.hero h1{font-size:clamp(2rem,7.5vw,3.4rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p.lead{margin-top:16px;color:var(--muted);font-size:1.08rem;max-width:52ch}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.mock{background:var(--ink);border-radius:18px;padding:14px;box-shadow:0 24px 50px -20px rgba(15,47,143,.55)}
+.mock-bar{display:flex;gap:6px;padding:2px 4px 12px}
+.mock-bar i{width:10px;height:10px;border-radius:50%;background:#2B3E66;display:block}
+.mock-body{background:var(--white);border-radius:10px;padding:16px;display:grid;gap:12px}
+.mock-title{display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-weight:700;font-size:.95rem}
+.mock-title b{background:var(--blue);color:#fff;font-size:.72rem;padding:4px 9px;border-radius:999px;font-family:var(--body);font-weight:600}
+.mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mock-item{background:var(--sky);border-radius:8px;aspect-ratio:1/1.1;display:flex;align-items:flex-end;padding:8px;font-size:.7rem;font-weight:600;color:var(--blue-deep)}
+.mock-item:nth-child(2){background:#CFDBFF}
+.mock-item:nth-child(3){background:#B9CBFF}
+.mock-cta{background:#25D366;color:#073B1B;text-align:center;font-weight:600;font-size:.85rem;padding:10px;border-radius:8px}
+@media(min-width:860px){.hero{padding:72px 0 80px}.hero-grid{grid-template-columns:1.15fr .85fr}}
+
+/* Seksi umum */
+section{padding:56px 0}
+.sec-head{max-width:60ch;margin-bottom:30px}
+.sec-head p{color:var(--muted);margin-top:10px}
+.alt{background:var(--white);border-block:1px solid var(--line)}
+
+/* Proyek */
+.projects{display:grid;gap:18px}
+@media(min-width:720px){.projects{grid-template-columns:1fr 1fr}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.alt .card{background:var(--paper)}
+.card h3{font-size:1.15rem}
+.card p{color:var(--muted);font-size:.97rem}
+.status{align-self:flex-start;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px}
+.s-live{background:#DDF7E7;color:#0C6B34}
+.s-demo{background:var(--sky);color:var(--blue-deep)}
+.s-soon{background:#FFF1D6;color:#8A5A00}
+.s-open{background:var(--ink);color:#fff}
+.card ul{padding-left:18px;color:var(--muted);font-size:.93rem;display:grid;gap:2px}
+.card .link{margin-top:auto;padding-top:8px;font-weight:600;color:var(--blue);text-decoration:none}
+.card .link:hover{text-decoration:underline}
+.card.open{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card.open p{color:#B9C6E6}
+.card.open .link{color:#fff}
+
+/* Layanan */
+.services{display:grid;gap:14px}
+@media(min-width:720px){.services{grid-template-columns:repeat(2,1fr)}}
+.svc{display:flex;gap:14px;padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.svc .ic{flex:none;width:42px;height:42px;border-radius:11px;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700}
+.svc h3{font-size:1.02rem;margin-bottom:2px}
+.svc p{color:var(--muted);font-size:.93rem}
+
+/* Harga */
+.prices{display:grid;gap:16px}
+@media(min-width:820px){.prices{grid-template-columns:repeat(3,1fr)}}
+.price{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.price.best{border:2px solid var(--blue);position:relative}
+.price .badge{position:absolute;top:-12px;left:20px;background:var(--blue);color:#fff;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px}
+.price h3{font-size:1.1rem}
+.amount{font-family:var(--display);font-weight:800;font-size:1.7rem;font-variant-numeric:tabular-nums}
+.amount small{display:block;font-family:var(--body);font-weight:500;font-size:.8rem;color:var(--muted)}
+.price ul{list-style:none;padding:0;display:grid;gap:7px;font-size:.95rem;color:var(--muted)}
+.price li::before{content:"✓";color:var(--blue);font-weight:700;margin-right:8px}
+.price .btn{margin-top:auto}
+.note{margin-top:18px;color:var(--muted);font-size:.9rem}
+
+/* Cara kerja */
+.steps{display:grid;gap:14px;counter-reset:s}
+@media(min-width:820px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{counter-increment:s;padding:20px;border-radius:14px;background:var(--white);border:1px solid var(--line)}
+.step::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--display);font-weight:700;margin-bottom:12px}
+.step h3{font-size:1rem;margin-bottom:4px}
+.step p{color:var(--muted);font-size:.92rem}
+
+/* Kontak */
+.contact{background:var(--ink);color:#fff;border-radius:22px;padding:34px 24px;display:grid;gap:22px}
+.contact h2{color:#fff}
+.contact p{color:#B9C6E6;max-width:50ch}
+.contact .rows{display:grid;gap:10px;font-size:.98rem}
+.contact .rows a{color:#fff;text-decoration:none;border-bottom:1px solid #2B3E66;padding-bottom:8px;display:flex;justify-content:space-between;gap:12px}
+.contact .rows a span{color:#9FB2DC}
+.contact .rows a:hover{border-color:#fff}
+@media(min-width:820px){.contact{grid-template-columns:1.2fr .8fr;padding:46px}}
+footer{padding:28px 0 90px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* Tombol WA melayang */
+.fab{position:fixed;right:16px;bottom:16px;z-index:20;background:#25D366;color:#073B1B;font-weight:700;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 10px 24px -8px rgba(7,59,27,.5);display:flex;gap:8px;align-items:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#atas" aria-label="RECTA beranda"><svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0B1B3A"/><path transform="translate(309.9 690.0) scale(0.62000 -0.62000)" d="M420 0 274 265H233V0H62V702H349Q432 702 490.5 673.0Q549 644 578.0 593.5Q607 543 607 481Q607 411 567.5 356.0Q528 301 451 278L613 0ZM233 386H339Q386 386 409.5 409.0Q433 432 433 474Q433 514 409.5 537.0Q386 560 339 560H233Z" fill="#fff"/><rect x="262" y="760" width="500" height="34" rx="0" fill="#1F5BFF"/><rect x="728" y="760" width="34" height="34" fill="#9CB8FF"/></svg>REC<span>TA</span></a>
+    <ul>
+      <li><a href="#proyek">Proyek</a></li>
+      <li><a href="#layanan">Layanan</a></li>
+      <li><a href="#harga">Harga</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <a class="btn btn-primary" href="https://wa.me/6285188765083?text=Halo%20RECTA%2C%20saya%20ingin%20konsultasi%20soal%20website." target="_blank" rel="noopener">Chat WhatsApp</a>
+  </div>
+</header>
+
+<main id="atas">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">Jasa website dan sistem untuk pondok dan UMKM</span>
+        <h1>Usaha dan lembaga Anda tampil <em>rapi</em>, pesanan masuk lewat WhatsApp.</h1>
+        <p class="lead">RECTA membuat website profil, katalog dengan pesan langsung ke WhatsApp, dan sistem pendataan yang sederhana dipakai. Harga dijelaskan di awal, hasilnya bisa dilihat sebelum Anda bayar penuh.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://wa.me/6285188765083?text=Halo%20RECTA%2C%20saya%20ingin%20konsultasi%20soal%20website." target="_blank" rel="noopener">Konsultasi gratis</a>
+          <a class="btn btn-ghost" href="#proyek">Lihat proyek</a>
+        </div>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i></div>
+        <div class="mock-body">
+          <div class="mock-title">Katalog Anda <b>Online</b></div>
+          <div class="mock-grid">
+            <div class="mock-item">Kaos</div>
+            <div class="mock-item">Kemeja</div>
+            <div class="mock-item">Jaket</div>
+          </div>
+          <div class="mock-cta">Pesan lewat WhatsApp</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyek" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Proyek</h2>
+        <p>Contoh pekerjaan yang sudah jalan dan yang sedang dibuat. Data pada demo memakai nama karangan.</p>
+      </div>
+      <div class="projects">
+        <article class="card">
+          <span class="status s-live">Sudah online</span>
+          <h3>Portal Pondok Pesantren Al-Maksumi</h3>
+          <p>Situs resmi pondok untuk memperkenalkan lembaga, menampilkan berita, dan membuka pendaftaran santri baru.</p>
+          <ul>
+            <li>Informasi pendaftaran dan profil pondok</li>
+            <li>Berita terbaru dan halaman kontak</li>
+            <li>Tombol WhatsApp dengan pesan pembuka</li>
+            <li>Tampilan nyaman di HP</li>
+          </ul>
+          <a class="link" href="https://al-maksumi.com" target="_blank" rel="noopener">Kunjungi situs →</a>
+        </article>
+
+        <article class="card">
+          <span class="status s-demo">Demo bisa dicoba</span>
+          <h3>Katalog Konveksi Custom</h3>
+          <p>Katalog jersey, kaos, kemeja, dan jaket dengan pilihan model, bahan, dan ukuran. Daftar pesanan terkirim ke WhatsApp penjual dalam satu ketukan.</p>
+          <ul>
+            <li>Cocok untuk komunitas, sekolah, dan instansi</li>
+            <li>Form pesanan yang rapi</li>
+            <li>Tanpa biaya langganan platform</li>
+          </ul>
+          <a class="link" href="katalog/">Coba demo →</a>
+        </article>
+
+        <article class="card">
+          <span class="status s-demo">Demo, data contoh</span>
+          <h3>Sistem Takzir Santri</h3>
+          <p>Pencatatan pelanggaran dan pembinaan santri yang terhubung ke WhatsApp dan Google Sheets, sehingga rekapnya otomatis.</p>
+          <ul>
+            <li>Catat kejadian dari HP</li>
+            <li>Rekap per santri dan per periode</li>
+            <li>Notifikasi ke pengurus</li>
+          </ul>
+          <a class="link" href="https://wa.me/6285188765083?text=Halo%20RECTA%2C%20saya%20ingin%20melihat%20demo%20Sistem%20Takzir." target="_blank" rel="noopener">Minta demo →</a>
+        </article>
+
+        <article class="card open">
+          <span class="status s-open">Slot kosong</span>
+          <h3>Proyek berikutnya: milik Anda</h3>
+          <p>Ceritakan kebutuhan Anda lewat WhatsApp. Kami bantu tentukan paket yang paling pas dan perkiraan waktunya.</p>
+          <a class="link" href="https://wa.me/6285188765083?text=Halo%20RECTA%2C%20saya%20punya%20kebutuhan%20website." target="_blank" rel="noopener">Mulai bicara →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="layanan">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Layanan</h2>
+        <p>Empat hal yang paling sering dibutuhkan pondok dan usaha kecil.</p>
+      </div>
+      <div class="services">
+        <div class="svc"><div class="ic">W</div><div><h3>Website profil dan landing page</h3><p>Halaman tunggal yang menjelaskan siapa Anda, apa yang ditawarkan, dan cara menghubungi.</p></div></div>
+        <div class="svc"><div class="ic">K</div><div><h3>Katalog dengan pesan via WhatsApp</h3><p>Produk tampil rapi, pembeli memilih lalu pesan langsung ke nomor Anda.</p></div></div>
+        <div class="svc"><div class="ic">S</div><div><h3>Sistem pendataan</h3><p>Data santri, pelanggan, atau stok yang dulu ditulis tangan jadi tertata dan bisa direkap.</p></div></div>
+        <div class="svc"><div class="ic">P</div><div><h3>Perawatan bulanan</h3><p>Perbaikan kecil, ganti konten, dan pantau agar situs tetap jalan.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="harga" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Harga</h2>
+        <p>Harga awal sebagai patokan. Angka akhir ditentukan setelah kita bicara soal kebutuhan Anda.</p>
+      </div>
+      <div class="prices">
+        <div class="price">
+          <h3>Landing Page</h3>
+          <div class="amount">Rp500.000<small>mulai dari, sekali bayar</small></div>
+          <ul><li>1 halaman responsif</li><li>Tombol WhatsApp</li><li>Siap dibagikan ke media sosial</li></ul>
+          <a class="btn btn-ghost" href="https://wa.me/6285188765083?text=Halo%20RECTA%2C%20saya%20tertarik%20paket%20Landing%20Page." target="_blank" rel="noopener">Pilih paket ini</a>
+        </div>
+        <div class="price best">
+          <span class="badge">Paling dicari</span>
+          <h3>Katalog + Pesan WhatsApp</h3>
+          <div class="amount">Rp1.500.000<small>mulai dari, sekali bayar</small></div>
+          <ul><li>Daftar produk dan harga</li><li>Form pesanan ke WhatsApp</li><li>Daftar produk mudah diperbarui</li></ul>
+          <a class="btn btn-primary" href="https://wa.me/6285188765083?text=Halo%20RECTA%2C%20saya%20tertarik%20paket%20Katalog." target="_blank" rel="noopener">Pilih paket ini</a>
+        </div>
+        <div class="price">
+          <h3>Sistem Custom</h3>
+          <div class="amount">Rp3.000.000<small>mulai dari, sekali bayar</small></div>
+          <ul><li>Sesuai alur kerja Anda</li><li>Rekap dan notifikasi otomatis</li><li>Panduan pemakaian untuk pengurus</li></ul>
+          <a class="btn btn-ghost" href="https://wa.me/6285188765083?text=Halo%20RECTA%2C%20saya%20tertarik%20Sistem%20Custom." target="_blank" rel="noopener">Pilih paket ini</a>
+        </div>
+      </div>
+      <p class="note">Perawatan bulanan opsional: Rp100.000 sampai Rp300.000 per bulan, tergantung ukuran sistem.</p>
+    </div>
+  </section>
+
+  <section id="cara">
+    <div class="wrap">
+      <div class="sec-head"><h2>Cara kerja</h2></div>
+      <div class="steps">
+        <div class="step"><h3>Ngobrol</h3><p>Ceritakan kebutuhan lewat WhatsApp. Gratis, tanpa kewajiban.</p></div>
+        <div class="step"><h3>Penawaran</h3><p>Anda menerima rincian pekerjaan, waktu, dan harga yang jelas.</p></div>
+        <div class="step"><h3>Pengerjaan</h3><p>Anda melihat contoh tampilannya lebih dulu dan bisa minta revisi.</p></div>
+        <div class="step"><h3>Serah terima</h3><p>Situs tayang, Anda mendapat panduan singkat cara memakainya.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Siap mulai?</h2>
+          <p>Kirim satu kalimat tentang kebutuhan Anda. Biasanya dibalas di hari yang sama.</p>
+          <p style="margin-top:18px"><a class="btn btn-primary" href="https://wa.me/6285188765083?text=Halo%20RECTA%2C%20saya%20ingin%20konsultasi%20soal%20website." target="_blank" rel="noopener">Chat WhatsApp</a></p>
+        </div>
+        <div class="rows">
+          <a href="https://wa.me/6285188765083" target="_blank" rel="noopener">WhatsApp <span>0851-8876-5083</span></a>
+          <a href="https://www.instagram.com/recta200708" target="_blank" rel="noopener">Instagram <span>@recta200708</span></a>
+          <a href="https://www.tiktok.com/@duniatanpabatas4" target="_blank" rel="noopener">TikTok <span>@duniatanpabatas4</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 RECTA. Dikerjakan oleh Cepi Ahmad Maulana.</span>
+    <span>Jasa website dan sistem untuk pondok dan UMKM</span>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/6285188765083?text=Halo%20RECTA%2C%20saya%20ingin%20konsultasi." target="_blank" rel="noopener" aria-label="Chat WhatsApp RECTA">WhatsApp</a>
+
+</body>
+</html>

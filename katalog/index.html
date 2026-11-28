@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog Savelle Konveksi Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Rencana: dunia hitam dan emas mengikuti identitas Savelle; kartu kategori dengan ikon garis emas, tanpa foto. */
+:root{
+  --bg:#0C0C0E;--card:#151517;--card2:#1B1B1E;--line:#2C2820;--ink:#F4F0E6;--muted:#A8A292;
+  --gold:#D8B45A;--gold-deep:#A98531;--gold-ink:#1A1405;--wa:#25D366;--err:#FF8A7A;--ok:#7FD9A0;
+  --display:"Sora","Segoe UI",system-ui,sans-serif;--body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+header{border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{font-family:var(--display);font-weight:800;letter-spacing:.28em;font-size:.95rem}
+.brand small{display:block;letter-spacing:.2em;font-weight:600;font-size:.62rem;color:var(--gold)}
+.demo{font-size:.75rem;font-weight:600;background:#2A2210;color:var(--gold);padding:4px 10px;border-radius:999px;border:1px solid #4A3C16}
+.intro{padding:32px 0 8px}
+.intro h1{font-size:clamp(1.7rem,6vw,2.6rem);font-weight:800;letter-spacing:-.01em}
+.intro h1 em{font-style:normal;color:var(--gold)}
+.intro p{color:var(--muted);margin-top:10px;max-width:58ch}
+.grid{display:grid;gap:16px;padding:22px 0 10px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column}
+.head{display:flex;gap:14px;align-items:center;padding:18px 18px 0}
+.ico{flex:none;width:64px;height:64px;border-radius:14px;border:1px solid #4A3C16;background:#17140C;display:grid;place-items:center}
+.ico svg{width:40px;height:40px}
+.head h3{font-size:1.15rem}
+.head p{color:var(--muted);font-size:.9rem}
+.body{padding:16px 18px 18px;display:grid;gap:14px}
+.feat{display:flex;flex-wrap:wrap;gap:6px}
+.feat span{font-size:.78rem;color:var(--gold);border:1px solid #4A3C16;border-radius:999px;padding:3px 10px}
+.price{font-size:.9rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
+.price b{color:var(--ink)}
+label.lbl{font-size:.8rem;font-weight:600;color:var(--muted);display:block;margin-bottom:6px;letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:.88rem}
+.chip[aria-pressed="true"]{border-color:var(--gold);background:#251E0C;color:var(--gold);font-weight:600}
+.sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.size{border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;background:var(--card2)}
+.size span{display:block;font-size:.78rem;font-weight:600;color:var(--muted)}
+.size input{width:100%;border:0;background:transparent;text-align:center;font:inherit;font-weight:600;font-size:1rem;padding:4px 0;color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=text],input[type=date],textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;background:var(--card2);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+::placeholder{color:#6F6A5C}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;border:2px solid transparent;font-weight:600;text-decoration:none}
+.btn-gold{background:linear-gradient(180deg,var(--gold),var(--gold-deep));color:var(--gold-ink)}
+.btn-wa{background:var(--wa);color:#073B1B}
+.btn-ghost{background:transparent;border-color:var(--gold);color:var(--gold)}
+.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.msg{font-size:.85rem;color:var(--ok);min-height:1.2em}
+.msg.err{color:var(--err)}
+.cart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0 30px;display:grid;gap:16px}
+.cart h2{font-size:1.35rem}
+.empty{color:var(--muted)}
+.lines{display:grid;gap:10px}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+.line b{font-weight:600}
+.line .sub{color:var(--muted);font-size:.88rem;grid-column:1/-1}
+.line .amt{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;color:var(--gold)}
+.line button{grid-column:2;justify-self:end;background:none;border:0;color:var(--err);font-size:.85rem;font-weight:600;padding:0}
+.sum{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding-top:14px;font-variant-numeric:tabular-nums}
+.sum .tot{font-family:var(--display);font-weight:800;font-size:1.2rem;color:var(--gold)}
+.form{display:grid;gap:12px}
+@media(min-width:620px){.form{grid-template-columns:1fr 1fr}.form .full{grid-column:1/-1}}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.fine{color:var(--muted);font-size:.85rem}
+footer{padding:10px 0 40px;color:var(--muted);font-size:.88rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand">SAVELLE<small>KONVEKSI</small></div>
+    <a class="demo" href="../" style="text-decoration:none">Demo RECTA &larr; kembali</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Custom apparel <em>sesuai kebutuhan</em> tim dan organisasi Anda.</h1>
+    <p>Pilih kategori, model, dan bahan, isi jumlah per ukuran, lalu kirim daftar pesanan ke WhatsApp. Harga dan estimasi pengerjaan dikonfirmasi oleh tim kami.</p>
+  </section>
+
+  <section class="grid" id="grid" aria-label="Kategori produk"></section>
+
+  <section class="cart" id="cart" aria-live="polite">
+    <h2>Daftar pesanan</h2>
+    <div id="lines"></div>
+    <div class="sum" id="sum" hidden></div>
+    <form class="form" id="form" onsubmit="return false">
+      <div><label class="lbl" for="nama">Nama pemesan atau instansi</label><input type="text" id="nama" autocomplete="name" placeholder="Contoh: Komunitas Ranger"></div>
+      <div><label class="lbl" for="tgl">Dibutuhkan sebelum tanggal</label><input id="tgl" type="date"></div>
+      <div class="full"><label class="lbl" for="cat">Catatan (logo, nama dan nomor punggung, alamat kirim)</label><textarea id="cat" placeholder="Contoh: logo dada kiri, nama dan nomor di punggung"></textarea></div>
+    </form>
+    <div class="actions">
+      <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">Kirim ke WhatsApp</a>
+      <button class="btn btn-ghost" id="copyBtn" type="button">Salin pesan</button>
+    </div>
+    <p class="msg" id="copyMsg"></p>
+    <p class="fine">Harga belum ditampilkan. Tim kami akan mengirim penawaran setelah menerima daftar pesanan.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">Halaman demo dibuat oleh RECTA. Isi katalog mengikuti katalog produk Savelle Konveksi.</div></footer>
+
+<script>
+/* ===== KONFIGURASI: ubah bagian ini saja ===== */
+var STORE = { name: "Savelle Konveksi", wa: "6285188765083" };
+var SIZES = ["S","M","L","XL","XXL"];
+/* harga: isi angka (rupiah per potong) kalau sudah ditetapkan. null = tidak ditampilkan. */
+var PRODUCTS = [
+  { id:"jersey", icon:"tee", nama:"Jersey", info:"Untuk olahraga dan komunitas.",
+    fitur:["Breathable","Lightweight","Quick dry"],
+    model:["Sepak Bola","Futsal","Esports","Komunitas"],
+    bahan:[], bahanInfo:"Pilihan material disesuaikan dengan kebutuhan tim.",
+    custom:"Warna, motif, logo, nama tim, dan nomor punggung bebas ditentukan.", harga:null },
+  { id:"kaos", icon:"tee", nama:"Kaos", info:"Untuk komunitas, organisasi, event, dan seragam harian.",
+    fitur:["Breathable","Soft & comfy","Durable"],
+    model:["Reguler","Oversize","Polo Shirt","Lengan Panjang"],
+    bahan:["Cotton Combed 20s (±180-200 gsm)","Cotton Combed 24s (±160-180 gsm)","Cotton Combed 30s (±140-160 gsm)","Cotton Combed 40s (±110-130 gsm)"],
+    custom:"Warna, ukuran, motif, logo, dan desain bebas ditentukan.", harga:null },
+  { id:"kemeja", icon:"shirt", nama:"Kemeja & Baju Sholat", info:"Untuk kerja, organisasi, komunitas, dan ibadah.",
+    fitur:["Bahan nyaman","Jahitan rapi","Tahan lama"],
+    model:["Kemeja Formal","Kemeja Organisasi","Baju Koko Lengan Pendek","Baju Koko Lengan Panjang"],
+    bahan:["Cotton Combed 20s","Cotton Combed 24s","Cotton Combed 30s","Cotton Combed 40s"],
+    custom:"Model, warna, bordir atau sablon, logo, dan identitas organisasi bebas ditentukan.", harga:null },
+  { id:"jaket", icon:"jacket", nama:"Jaket & Hoodie", info:"Untuk aktivitas harian, organisasi, komunitas, dan event.",
+    fitur:["Hangat dan nyaman","Bahan berkualitas","Tahan lama"],
+    model:["Jaket Varsity","Jaket Coach","Hoodie Pullover","Hoodie Zipper"],
+    bahan:["Fleece","Baby Terry","Parasut","Taslan"],
+    custom:"Model, warna, kombinasi bahan, logo, dan detail bebas ditentukan.", harga:null }
+];
+/* ================================================ */
+
+var cart = [];
+var sel = {};      // pilihan model dan bahan per kategori
+var rp = function(n){ return "Rp" + Math.round(n).toLocaleString("id-ID"); };
+var el = function(id){ return document.getElementById(id); };
+function sumQty(q){ var t=0; for (var k in q) t += q[k]||0; return t; }
+function totalPcs(items){ return items.reduce(function(a,i){ return a + sumQty(i.qty); }, 0); }
+function prod(id){ return PRODUCTS.filter(function(p){ return p.id === id; })[0]; }
+function state(pid){
+  var p = prod(pid);
+  if (!sel[pid]) sel[pid] = { model:p.model[0], bahan:p.bahan.length ? p.bahan[0] : "" };
+  return sel[pid];
+}
+/* Total rupiah hanya dihitung bila semua item di keranjang punya harga */
+function calc(items){
+  var pcs = totalPcs(items), ok = items.length > 0, gross = 0;
+  items.forEach(function(i){
+    var h = prod(i.pid).harga;
+    if (h == null) ok = false; else gross += sumQty(i.qty) * h;
+  });
+  return { pcs:pcs, hasPrice:ok, gross:gross };
+}
+
+function iconSvg(type){
+  var s = 'fill="none" stroke="#D8B45A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
+  if (type === "jacket") return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 8l-14 8 4 38h10V30h20v24h10l4-38-14-8c-2 4-6 6-10 6s-8-2-10-6z" '+s+'/><path d="M32 14v40" '+s+'/></svg>';
+  if (type === "shirt") return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 8l-14 8 6 12 6-3v31h24V25l6 3 6-12-14-8-10 8z" '+s+'/><path d="M32 16v40" '+s+'/><circle cx="32" cy="28" r="1" '+s+'/><circle cx="32" cy="38" r="1" '+s+'/></svg>';
+  return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 8l-14 8 6 12 6-3v31h24V25l6 3 6-12-14-8c-2 4-6 6-10 6s-8-2-10-6z" '+s+'/></svg>';
+}
+
+function chipGroup(act, pid, list, cur){
+  return list.map(function(v){
+    return '<button type="button" class="chip" data-act="'+act+'" data-pid="'+pid+'" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+v+'</button>';
+  }).join("");
+}
+
+function renderGrid(){
+  el("grid").innerHTML = PRODUCTS.map(function(p){
+    var st = state(p.id);
+    var sizes = SIZES.map(function(s){
+      return '<div class="size"><span>'+s+'</span><input type="number" inputmode="numeric" min="0" max="999" value="0" id="q-'+p.id+'-'+s+'" aria-label="Jumlah ukuran '+s+' untuk '+p.nama+'"></div>';
+    }).join("");
+    var bahan = p.bahan.length
+      ? '<div><label class="lbl">Bahan</label><div class="chips" id="b-'+p.id+'">'+chipGroup("bahan", p.id, p.bahan, st.bahan)+'</div></div>'
+      : '<p class="fine">'+p.bahanInfo+'</p>';
+    return '<article class="card"><div class="head"><div class="ico">'+iconSvg(p.icon)+'</div><div><h3>'+p.nama+'</h3><p>'+p.info+'</p></div></div><div class="body">'
+      + '<div class="feat">'+p.fitur.map(function(f){ return '<span>'+f+'</span>'; }).join("")+'</div>'
+      + '<div><label class="lbl">Model</label><div class="chips" id="m-'+p.id+'">'+chipGroup("model", p.id, p.model, st.model)+'</div></div>'
+      + bahan
+      + '<p class="fine">'+p.custom+'</p>'
+      + '<div><label class="lbl" for="w-'+p.id+'">Warna yang diinginkan</label><input type="text" id="w-'+p.id+'" placeholder="Contoh: hitam dengan aksen emas"></div>'
+      + '<div><label class="lbl">Jumlah per ukuran</label><div class="sizes">'+sizes+'</div></div>'
+      + '<p class="price">'+(p.harga != null ? '<b>'+rp(p.harga)+'</b> per potong' : 'Harga: <b>tanyakan lewat WhatsApp</b>')+'</p>'
+      + '<button type="button" class="btn btn-gold" data-act="add" data-pid="'+p.id+'">Tambah ke pesanan</button>'
+      + '<p class="msg" id="ms-'+p.id+'"></p></div></article>';
+  }).join("");
+}
+
+function sizesText(i){
+  var parts = [];
+  SIZES.forEach(function(s){ if (i.qty[s]) parts.push(s+" x"+i.qty[s]); });
+  return parts.join(", ");
+}
+function lineText(i, idx){
+  var p = prod(i.pid);
+  var t = (idx+1)+". "+p.nama+" - "+i.model;
+  if (i.bahan) t += " - Bahan: "+i.bahan;
+  if (i.warna) t += " - Warna: "+i.warna;
+  return t+" - "+sizesText(i)+" = "+sumQty(i.qty)+" pcs";
+}
+
+function buildMessage(){
+  var c = calc(cart), L = [];
+  L.push("Halo "+STORE.name+", saya ingin memesan:");
+  cart.forEach(function(i, idx){ L.push(lineText(i, idx)); });
+  L.push("");
+  L.push("Total: "+c.pcs+" pcs");
+  if (c.hasPrice) L.push("Perkiraan bayar: "+rp(c.gross));
+  var nama = el("nama").value.trim(), tgl = el("tgl").value, cat = el("cat").value.trim();
+  if (nama) L.push("Nama: "+nama);
+  if (tgl) L.push("Dibutuhkan sebelum: "+tgl);
+  if (cat) L.push("Catatan: "+cat);
+  L.push("");
+  L.push("Mohon info harga dan estimasi pengerjaannya. Terima kasih.");
+  return L.join("\n");
+}
+
+function renderCart(){
+  var box = el("lines"), sum = el("sum"), wa = el("waBtn");
+  if (!cart.length){
+    box.innerHTML = '<p class="empty">Belum ada produk. Pilih model dan bahan, isi jumlah per ukuran, lalu tekan Tambah ke pesanan.</p>';
+    sum.hidden = true;
+    wa.setAttribute("aria-disabled","true"); wa.removeAttribute("href");
+    return;
+  }
+  var c = calc(cart);
+  box.innerHTML = '<div class="lines">' + cart.map(function(i, idx){
+    var p = prod(i.pid), n = sumQty(i.qty);
+    var det = i.model + (i.bahan ? " | " + i.bahan : "") + (i.warna ? " | " + i.warna : "");
+    var amt = p.harga != null ? '<span class="amt">'+rp(n*p.harga)+'</span>' : '<span class="amt">'+n+' pcs</span>';
+    return '<div class="line"><b>'+p.nama+'</b>'+amt+'<span class="sub">'+det+'<br>'+sizesText(i)+' ('+n+' pcs)</span><button type="button" data-act="del" data-i="'+idx+'">Hapus</button></div>';
+  }).join("") + '</div>';
+  sum.hidden = false;
+  sum.innerHTML = '<span>Total '+c.pcs+' pcs</span>' + (c.hasPrice ? '<span class="tot">'+rp(c.gross)+'</span>' : '<span class="fine">Harga menyusul</span>');
+  wa.setAttribute("aria-disabled","false");
+  wa.href = "https://wa.me/"+STORE.wa+"?text="+encodeURIComponent(buildMessage());
+}
+
+function addToCart(pid){
+  var q = {}, any = false;
+  SIZES.forEach(function(s){
+    var v = parseInt(el("q-"+pid+"-"+s).value, 10);
+    v = isNaN(v) || v < 0 ? 0 : v;
+    q[s] = v; if (v) any = true;
+  });
+  var m = el("ms-"+pid);
+  if (!any){ m.className = "msg err"; m.textContent = "Isi jumlah minimal satu ukuran."; return; }
+  var st = state(pid);
+  cart.push({ pid:pid, model:st.model, bahan:st.bahan, warna:el("w-"+pid).value.trim(), qty:q });
+  SIZES.forEach(function(s){ el("q-"+pid+"-"+s).value = 0; });
+  m.className = "msg"; m.textContent = "Ditambahkan ke daftar pesanan.";
+  renderCart();
+}
+
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-act]");
+  if (!b) return;
+  var act = b.getAttribute("data-act"), pid = b.getAttribute("data-pid");
+  if (act === "model" || act === "bahan"){
+    state(pid)[act] = b.getAttribute("data-v");
+    b.parentNode.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c === b); });
+  } else if (act === "add"){ addToCart(pid); }
+  else if (act === "del"){ cart.splice(parseInt(b.getAttribute("data-i"),10), 1); renderCart(); }
+});
+
+["nama","tgl","cat"].forEach(function(id){ el(id).addEventListener("input", function(){ if (cart.length) renderCart(); }); });
+
+el("copyBtn").addEventListener("click", function(){
+  var m = el("copyMsg");
+  if (!cart.length){ m.className = "msg err"; m.textContent = "Tambahkan produk dulu."; return; }
+  try {
+    navigator.clipboard.writeText(buildMessage()).then(
+      function(){ m.className = "msg"; m.textContent = "Pesan disalin. Tempel di chat WhatsApp."; },
+      function(){ m.className = "msg err"; m.textContent = "Gagal menyalin. Gunakan tombol Kirim ke WhatsApp."; });
+  } catch(err){ m.className = "msg err"; m.textContent = "Gagal menyalin. Gunakan tombol Kirim ke WhatsApp."; }
+});
+
+renderGrid();
+renderCart();
+</script>
+</body>
+</html>
