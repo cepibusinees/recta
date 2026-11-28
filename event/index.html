@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendaftaran Event dan Tiket Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+/* Rencana: terang dengan biru RECTA; satu halaman dua tab (Pendaftaran, Panel Panitia); tiket tampil sebagai kartu dengan QR. */
+:root{--ink:#0B1B3A;--blue:#1F5BFF;--blue-deep:#0F2F8F;--sky:#E8EFFF;--paper:#F6F8FD;--line:#D7DFF0;--muted:#51607F;--white:#FFFFFF;--ok:#0C6B34;--okbg:#DDF7E7;--warn:#8A5A00;--warnbg:#FFF1D6;--err:#B42318;--wa:#25D366;
+--display:"Sora","Segoe UI",system-ui,sans-serif;--body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+header{background:var(--ink);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-family:var(--display);font-weight:800;letter-spacing:.06em}
+.demo{font-size:.75rem;font-weight:600;background:var(--warnbg);color:var(--warn);padding:4px 10px;border-radius:999px;text-decoration:none}
+.hero{padding:28px 0 8px}
+.hero .tag{display:inline-block;background:var(--sky);color:var(--blue-deep);font-weight:600;font-size:.82rem;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.hero h1{font-size:clamp(1.7rem,6vw,2.5rem);font-weight:800;letter-spacing:-.01em}
+.hero p{color:var(--muted);margin-top:8px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.facts span{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:.9rem}
+.tabs{display:flex;gap:8px;margin:22px 0 16px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;padding:10px 14px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--blue);border-color:var(--blue)}
+.grid{display:grid;gap:16px}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px;align-content:start}
+.card h2{font-size:1.15rem}
+.types{display:grid;gap:10px}
+.type{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 14px;text-align:left;width:100%;color:var(--ink)}
+.type[aria-pressed="true"]{border-color:var(--blue);background:var(--sky)}
+.type[disabled]{opacity:.5;cursor:not-allowed}
+.type b{display:block}
+.type small{color:var(--muted)}
+.type .pr{font-family:var(--display);font-weight:700;white-space:nowrap}
+label.lbl{font-size:.82rem;font-weight:600;color:var(--muted);display:block;margin-bottom:5px}
+input,select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;background:var(--white);color:var(--ink)}
+.row{display:grid;gap:12px}
+@media(min-width:560px){.row.c2{grid-template-columns:1fr 1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;border:2px solid transparent;font-weight:600;text-decoration:none}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-deep)}
+.btn-wa{background:var(--wa);color:#073B1B}
+.btn-ghost{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn-sm{padding:7px 12px;font-size:.85rem;border-radius:9px}
+.msg{font-size:.88rem;min-height:1.2em}
+.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.fine{color:var(--muted);font-size:.86rem}
+/* kartu tiket */
+.ticket{display:grid;grid-template-columns:1fr auto;gap:14px;border:2px dashed var(--blue);border-radius:16px;padding:18px;background:linear-gradient(180deg,#fff,var(--sky));align-items:center}
+.ticket h3{font-size:1.05rem}
+.ticket .code{font-family:var(--display);font-weight:800;font-size:1.6rem;letter-spacing:.08em;color:var(--blue-deep)}
+.ticket .meta{color:var(--muted);font-size:.9rem}
+.qr{background:#fff;padding:8px;border-radius:10px;border:1px solid var(--line);min-width:116px;min-height:116px;display:grid;place-items:center;font-size:.75rem;color:var(--muted);text-align:center}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px}
+.p-ok{background:var(--okbg);color:var(--ok)}.p-wait{background:var(--warnbg);color:var(--warn)}.p-info{background:var(--sky);color:var(--blue-deep)}
+/* panel */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px}
+.tile b{display:block;font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.tile span{color:var(--muted);font-size:.85rem}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--paper);font-size:.8rem;color:var(--muted)}
+td input[type=checkbox]{width:20px;height:20px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools input{max-width:260px}
+footer{padding:26px 0 40px;color:var(--muted);font-size:.88rem}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand">FESTIVAL SANTRI KREATIF</div><a class="demo" href="../">Demo RECTA &larr; kembali</a></div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="tag">Contoh pendaftaran event</span>
+    <h1>Daftar, dapat kode tiket, hadir tinggal tunjukkan QR.</h1>
+    <p>Contoh halaman untuk panitia event kecil: lomba, seminar, bazar, atau acara komunitas. Semua nama dan data di halaman ini adalah contoh.</p>
+    <div class="facts"><span>Sabtu, 20 Desember 2026</span><span>Aula Utama</span><span>Pendaftaran ditutup 15 Desember</span></div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-daftar" aria-selected="true" aria-controls="v-daftar">Pendaftaran</button>
+    <button class="tab" role="tab" id="t-panel" aria-selected="false" aria-controls="v-panel">Panel panitia</button>
+  </div>
+
+  <!-- ===== PENDAFTARAN ===== -->
+  <section id="v-daftar" role="tabpanel" aria-labelledby="t-daftar">
+    <div class="grid two">
+      <div class="card">
+        <h2>1. Pilih jenis tiket</h2>
+        <div class="types" id="types"></div>
+        <h2>2. Isi data</h2>
+        <form class="row" id="form" onsubmit="return false">
+          <div><label class="lbl" for="nama">Nama lengkap</label><input id="nama" autocomplete="name" placeholder="Contoh: Ahmad Fauzi"></div>
+          <div class="row c2">
+            <div><label class="lbl" for="wa">Nomor WhatsApp</label><input id="wa" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></div>
+            <div><label class="lbl" for="asal">Asal instansi atau pondok</label><input id="asal" placeholder="Contoh: Pondok Al-Hikmah"></div>
+          </div>
+          <button class="btn btn-blue" id="submit" type="button">Daftar dan buat tiket</button>
+          <p class="msg" id="msgForm" role="status"></p>
+        </form>
+      </div>
+
+      <div class="grid">
+        <div class="card" id="ticketBox">
+          <h2>Tiket Anda</h2>
+          <p class="fine" id="ticketEmpty">Tiket akan muncul di sini setelah Anda mendaftar.</p>
+          <div id="ticketOut" hidden></div>
+        </div>
+        <div class="card">
+          <h2>Cek status tiket</h2>
+          <div class="row c2">
+            <div><label class="lbl" for="cek">Masukkan kode tiket</label><input id="cek" placeholder="Contoh: FSK-7K3QX" style="text-transform:uppercase"></div>
+            <div style="align-self:end"><button class="btn btn-ghost" id="cekBtn" type="button" style="width:100%">Cek</button></div>
+          </div>
+          <p class="msg" id="cekMsg" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PANEL PANITIA ===== -->
+  <section id="v-panel" role="tabpanel" aria-labelledby="t-panel" hidden>
+    <div class="grid">
+      <div class="tiles" id="tiles"></div>
+      <div class="tools">
+        <input id="cari" placeholder="Cari nama atau kode" aria-label="Cari nama atau kode">
+        <button class="btn btn-ghost btn-sm" id="csvBtn" type="button">Salin rekap (CSV)</button>
+        <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">Kembalikan data contoh</button>
+      </div>
+      <p class="msg" id="panelMsg" role="status"></p>
+      <div class="scroll"><table><thead><tr><th>Kode</th><th>Nama</th><th>Jenis</th><th>Instansi</th><th>Bayar</th><th>Hadir</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="fine">Pada versi sungguhan, panel ini dilindungi kata sandi dan data tersimpan di Google Sheets atau database, sehingga semua panitia melihat data yang sama. Di halaman demo ini data hanya tersimpan di browser Anda.</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Halaman demo dibuat oleh RECTA. Nama, kuota, dan harga adalah contoh.</div></footer>
+
+<script>
+/* ===== KONFIGURASI ===== */
+var EVENT = { prefix:"FSK", wa:"6285188765083", nama:"Festival Santri Kreatif" };
+var TYPES = [
+  { id:"lomba",   nama:"Peserta Lomba",  harga:25000, kuota:6, info:"Termasuk sertifikat dan konsumsi" },
+  { id:"penonton",nama:"Penonton Umum",  harga:0,     kuota:8, info:"Gratis, tempat terbatas" }
+];
+var KEY = "recta-demo-event-v1";
+/* ======================= */
+
+var SEED = [
+  { kode:"FSK-A2K9P", nama:"Ahmad Fauzi",   wa:"081200000001", asal:"Pondok Al-Hikmah",  jenis:"lomba",    lunas:true,  hadir:false },
+  { kode:"FSK-B7M3X", nama:"Siti Aisyah",   wa:"081200000002", asal:"Pondok Darul Ilmi", jenis:"lomba",    lunas:true,  hadir:false },
+  { kode:"FSK-C4N8Z", nama:"Muhammad Rizky",wa:"081200000003", asal:"SMA Negeri 1",      jenis:"lomba",    lunas:false, hadir:false },
+  { kode:"FSK-D9Q2R", nama:"Nur Hidayah",   wa:"081200000004", asal:"Komunitas Pemuda",  jenis:"penonton", lunas:true,  hadir:false },
+  { kode:"FSK-E5T6V", nama:"Budi Santoso",  wa:"081200000005", asal:"Umum",              jenis:"penonton", lunas:true,  hadir:false }
+];
+var data = [], mem = null, sel = TYPES[0].id, lastTicket = null;
+var $ = function(id){ return document.getElementById(id); };
+var rp = function(n){ return n ? "Rp" + n.toLocaleString("id-ID") : "Gratis"; };
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function tipe(id){ return TYPES.filter(function(t){ return t.id === id; })[0]; }
+
+function load(){
+  try { var r = localStorage.getItem(KEY); if (r) { data = JSON.parse(r); return; } } catch(e){}
+  data = mem ? JSON.parse(mem) : JSON.parse(JSON.stringify(SEED));
+}
+function save(){
+  var s = JSON.stringify(data); mem = s;
+  try { localStorage.setItem(KEY, s); } catch(e){}
+}
+function terpakai(id){ return data.filter(function(d){ return d.jenis === id; }).length; }
+function sisa(id){ return tipe(id).kuota - terpakai(id); }
+
+/* kode tiket unik, tanpa huruf yang mirip angka */
+var ALF = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function buatKode(){
+  var k, tries = 0;
+  do {
+    k = EVENT.prefix + "-";
+    for (var i = 0; i < 5; i++) k += ALF.charAt(Math.floor(Math.random() * ALF.length));
+    tries++;
+  } while (data.some(function(d){ return d.kode === k; }) && tries < 50);
+  return k;
+}
+function noWaValid(s){ return /^(\+62|62|0)8[0-9]{8,12}$/.test(s.replace(/[\s-]/g, "")); }
+
+function renderTypes(){
+  $("types").innerHTML = TYPES.map(function(t){
+    var s = sisa(t.id), habis = s <= 0;
+    return '<button type="button" class="type" data-id="'+t.id+'" aria-pressed="'+(t.id===sel)+'" '+(habis?'disabled':'')+'><span><b>'+t.nama+'</b><small>'+t.info+' | '+(habis?'Kuota habis':'Sisa '+s+' dari '+t.kuota)+'</small></span><span class="pr">'+rp(t.harga)+'</span></button>';
+  }).join("");
+}
+
+function pesanWA(d){
+  var t = tipe(d.jenis);
+  return "Halo panitia "+EVENT.nama+", saya sudah mendaftar.\nKode tiket: "+d.kode+"\nNama: "+d.nama+"\nJenis: "+t.nama+" ("+rp(t.harga)+")\nInstansi: "+d.asal+(t.harga ? "\nSaya akan mengirim bukti pembayaran." : "");
+}
+
+function showTicket(d){
+  var t = tipe(d.jenis);
+  $("ticketEmpty").hidden = true;
+  var out = $("ticketOut"); out.hidden = false;
+  out.innerHTML = '<div class="ticket"><div><span class="pill '+(d.lunas?'p-ok':(t.harga?'p-wait':'p-info'))+'">'+(t.harga ? (d.lunas?'Lunas':'Menunggu pembayaran') : 'Gratis')+'</span>'
+    + '<h3 style="margin-top:8px">'+esc(EVENT.nama)+'</h3><div class="code">'+d.kode+'</div>'
+    + '<div class="meta">'+esc(d.nama)+'<br>'+t.nama+' | '+esc(d.asal)+'</div></div><div class="qr" id="qr">QR</div></div>'
+    + '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/'+EVENT.wa+'?text='+encodeURIComponent(pesanWA(d))+'">Kirim ke WhatsApp panitia</a></div>'
+    + (t.harga ? '<p class="fine" style="margin-top:8px">Setelah mengirim bukti transfer, panitia akan menandai tiket Anda sebagai lunas.</p>' : '<p class="fine" style="margin-top:8px">Simpan atau screenshot tiket ini, lalu tunjukkan saat masuk.</p>');
+  try { $("qr").innerHTML = ""; new QRCode($("qr"), { text: d.kode, width: 112, height: 112 }); } catch(e){ $("qr").textContent = d.kode; }
+}
+
+function daftar(){
+  var m = $("msgForm"); m.className = "msg err";
+  var nama = $("nama").value.trim(), wa = $("wa").value.trim(), asal = $("asal").value.trim();
+  if (nama.length < 3){ m.textContent = "Isi nama lengkap Anda."; return; }
+  if (!noWaValid(wa)){ m.textContent = "Nomor WhatsApp tidak valid. Contoh: 081234567890."; return; }
+  if (!asal){ m.textContent = "Isi asal instansi atau pondok."; return; }
+  if (sisa(sel) <= 0){ m.textContent = "Kuota tiket ini sudah habis. Pilih jenis lain."; renderTypes(); return; }
+  if (data.some(function(d){ return d.jenis === sel && d.wa.replace(/\D/g,"") === wa.replace(/\D/g,""); })){
+    m.textContent = "Nomor ini sudah terdaftar untuk jenis tiket yang sama."; return;
+  }
+  var d = { kode:buatKode(), nama:nama, wa:wa, asal:asal, jenis:sel, lunas:false, hadir:false };
+  if (!tipe(sel).harga) d.lunas = true;
+  data.push(d); save(); lastTicket = d;
+  m.className = "msg ok"; m.textContent = "Berhasil. Kode tiket Anda: " + d.kode;
+  showTicket(d); renderTypes(); renderPanel();
+  $("nama").value = ""; $("wa").value = ""; $("asal").value = "";
+}
+
+function cek(){
+  var kode = $("cek").value.trim().toUpperCase(), m = $("cekMsg");
+  var d = data.filter(function(x){ return x.kode === kode; })[0];
+  if (!d){ m.className = "msg err"; m.textContent = "Kode tidak ditemukan. Periksa penulisannya."; return; }
+  var t = tipe(d.jenis);
+  m.className = "msg ok";
+  m.textContent = d.nama + " | " + t.nama + " | " + (t.harga ? (d.lunas ? "Lunas" : "Menunggu pembayaran") : "Gratis") + " | " + (d.hadir ? "Sudah check-in" : "Belum check-in");
+}
+
+function renderPanel(){
+  var total = data.length, lunas = data.filter(function(d){ return d.lunas; }).length, hadir = data.filter(function(d){ return d.hadir; }).length;
+  var sisaAll = TYPES.reduce(function(a,t){ return a + Math.max(0, sisa(t.id)); }, 0);
+  var income = data.reduce(function(a,d){ return a + (d.lunas ? tipe(d.jenis).harga : 0); }, 0);
+  $("tiles").innerHTML = [["Pendaftar",total],["Lunas",lunas],["Sudah hadir",hadir],["Sisa kuota",sisaAll]].map(function(x){ return '<div class="tile"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'; }).join("")
+    + '';
+  var q = $("cari").value.trim().toLowerCase();
+  var list = data.filter(function(d){ return !q || d.nama.toLowerCase().indexOf(q) > -1 || d.kode.toLowerCase().indexOf(q) > -1; });
+  $("rows").innerHTML = list.map(function(d){
+    var t = tipe(d.jenis), i = data.indexOf(d);
+    return '<tr><td><b>'+d.kode+'</b></td><td>'+esc(d.nama)+'</td><td>'+t.nama+'</td><td>'+esc(d.asal)+'</td>'
+      + '<td>'+(t.harga ? '<input type="checkbox" data-f="lunas" data-i="'+i+'" '+(d.lunas?'checked':'')+' aria-label="Lunas '+esc(d.nama)+'"> <span class="pill '+(d.lunas?'p-ok':'p-wait')+'">'+(d.lunas?'Lunas':'Belum')+'</span>' : '<span class="pill p-info">Gratis</span>')+'</td>'
+      + '<td><input type="checkbox" data-f="hadir" data-i="'+i+'" '+(d.hadir?'checked':'')+' aria-label="Hadir '+esc(d.nama)+'"></td></tr>';
+  }).join("") || '<tr><td colspan="6" class="fine">Tidak ada data yang cocok.</td></tr>';
+  $("panelMsg").textContent = "Pemasukan terkonfirmasi: " + rp(income).replace("Gratis","Rp0");
+  $("panelMsg").className = "msg ok";
+}
+
+function csv(){
+  var L = ["kode,nama,whatsapp,instansi,jenis,lunas,hadir"];
+  data.forEach(function(d){ L.push([d.kode, '"'+d.nama.replace(/"/g,'""')+'"', d.wa, '"'+d.asal.replace(/"/g,'""')+'"', tipe(d.jenis).nama, d.lunas?"ya":"tidak", d.hadir?"ya":"tidak"].join(",")); });
+  return L.join("\n");
+}
+
+/* ===== peristiwa ===== */
+$("types").addEventListener("click", function(e){ var b = e.target.closest(".type"); if (!b || b.disabled) return; sel = b.getAttribute("data-id"); renderTypes(); });
+$("submit").addEventListener("click", daftar);
+$("cekBtn").addEventListener("click", cek);
+$("cek").addEventListener("keydown", function(e){ if (e.key === "Enter") cek(); });
+$("cari").addEventListener("input", renderPanel);
+$("rows").addEventListener("change", function(e){
+  var c = e.target; var i = c.getAttribute("data-i"); if (i === null) return;
+  data[parseInt(i,10)][c.getAttribute("data-f")] = c.checked; save(); renderPanel();
+  if (lastTicket) showTicket(lastTicket);
+});
+$("csvBtn").addEventListener("click", function(){
+  var m = $("panelMsg");
+  try { navigator.clipboard.writeText(csv()).then(function(){ m.className="msg ok"; m.textContent="Rekap disalin. Tempel di Google Sheets atau Excel."; }, function(){ m.className="msg err"; m.textContent="Gagal menyalin rekap."; }); }
+  catch(err){ m.className="msg err"; m.textContent="Gagal menyalin rekap."; }
+});
+$("resetBtn").addEventListener("click", function(){ data = JSON.parse(JSON.stringify(SEED)); lastTicket = null; save(); $("ticketOut").hidden = true; $("ticketEmpty").hidden = false; renderTypes(); renderPanel(); });
+
+function tab(which){
+  var daftarOn = which === "daftar";
+  $("v-daftar").hidden = !daftarOn; $("v-panel").hidden = daftarOn;
+  $("t-daftar").setAttribute("aria-selected", daftarOn); $("t-panel").setAttribute("aria-selected", !daftarOn);
+}
+$("t-daftar").addEventListener("click", function(){ tab("daftar"); });
+$("t-panel").addEventListener("click", function(){ tab("panel"); renderPanel(); });
+
+load(); renderTypes(); renderPanel();
+</script>
+</body>
+</html>

@@ -94,6 +94,7 @@ section{padding:56px 0}
 .card .link{margin-top:auto;padding-top:8px;font-weight:600;color:var(--blue);text-decoration:none}
 .card .link:hover{text-decoration:underline}
 .card.open{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(min-width:720px){.card.open{grid-column:1/-1}}
 .card.open p{color:#B9C6E6}
 .card.open .link{color:#fff}
 
@@ -228,6 +229,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
             <li>Notifikasi ke pengurus</li>
           </ul>
           <a class="link" href="https://wa.me/6285188765083?text=Halo%20RECTA%2C%20saya%20ingin%20melihat%20demo%20Sistem%20Takzir." target="_blank" rel="noopener">Minta demo →</a>
+        </article>
+
+        <article class="card">
+          <span class="status s-demo">Demo bisa dicoba</span>
+          <h3>Pendaftaran Event dan Tiket</h3>
+          <p>Pendaftaran peserta dengan kode tiket dan QR, cek status tiket, serta panel panitia untuk menandai lunas dan hadir.</p>
+          <ul>
+            <li>Kuota otomatis, tidak bisa kelebihan</li>
+            <li>Rekap peserta siap salin ke Sheets</li>
+            <li>Cocok untuk lomba, seminar, dan bazar</li>
+          </ul>
+          <a class="link" href="event/">Coba demo →</a>
         </article>
 
         <article class="card open">
