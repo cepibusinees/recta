@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Drop Produk | RECTA</title>
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Simulasi halaman drop produk stok terbatas buatan RECTA: hitung mundur, stok berkurang otomatis, batas pembelian per nomor, dan kode pesanan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Rencana: tema malam biru tua dengan aksen biru RECTA; angka stok dan hitung mundur dibuat besar karena itu inti halaman drop. */
+:root{
+  --bg:#0B1020;--card:#121A33;--card2:#18224280;--line:#26335C;--ink:#EEF2FF;--muted:#9AA7CF;
+  --blue:#4C8DFF;--blue-d:#2F6BE0;--lime:#B6F36B;--warn:#FFB454;--err:#FF7A7A;--ok:#6BE3A0;--wa:#25D366;
+  --display:"Sora","Segoe UI",system-ui,sans-serif;--body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%;padding-bottom:40px;
+  background-image:radial-gradient(520px 320px at 90% -60px,rgba(76,141,255,.25),transparent 70%),radial-gradient(380px 260px at -10% 360px,rgba(182,243,107,.07),transparent 70%);background-repeat:no-repeat}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ribbon{background:#060a16;color:#C9D4F5;font-size:.8rem;text-align:center;padding:8px 14px;border-bottom:1px solid var(--line)}
+.ribbon a{color:var(--lime);font-weight:600;margin-left:6px;white-space:nowrap}
+.top{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{font-family:var(--display);font-weight:800;letter-spacing:.2em;font-size:.9rem}
+.brand small{display:block;letter-spacing:.14em;font-weight:600;font-size:.6rem;color:var(--blue)}
+.drop-tag{font-size:.72rem;font-weight:700;letter-spacing:.12em;background:#0F2A18;color:var(--lime);border:1px solid #28572F;border-radius:999px;padding:4px 12px}
+
+.prod{display:grid;gap:16px;margin-top:8px}
+@media(min-width:700px){.prod{grid-template-columns:1fr 1fr;align-items:center}}
+.shot{position:relative;aspect-ratio:1/1;border-radius:20px;display:grid;place-items:center;overflow:hidden;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 14px,transparent 14px 28px),radial-gradient(70% 70% at 50% 40%,#22327A,#0E1530 80%);border:1px solid var(--line)}
+.shot svg{width:58%;filter:drop-shadow(0 14px 30px rgba(76,141,255,.35))}
+.shot .tg{position:absolute;top:12px;left:12px;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(11,16,32,.85);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.info h1{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800;letter-spacing:-.01em}
+.info p{color:var(--muted);margin-top:8px}
+.price{margin-top:12px;font-family:var(--display);font-size:1.5rem;font-weight:800}
+.price small{font-family:var(--body);font-size:.78rem;font-weight:400;color:var(--muted);margin-left:6px}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:18px}
+.state{text-align:center;display:grid;gap:10px;justify-items:center}
+.state .big{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,12vw,4.2rem);line-height:1;font-variant-numeric:tabular-nums}
+.state .lbl{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.state.live .lbl{color:var(--lime)}
+.state.sold .lbl{color:var(--err)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:14px;border:2px solid transparent;font-weight:700;text-decoration:none;transition:transform .12s,filter .2s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn-blue{background:linear-gradient(180deg,var(--blue),var(--blue-d));color:#fff}
+.btn-lime{background:var(--lime);color:#13230A}
+.btn-wa{background:var(--wa);color:#073B1B}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.pulse{animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,141,255,.55)}80%,100%{box-shadow:0 0 0 14px rgba(76,141,255,0)}}
+.cd{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(1.35);opacity:.2}100%{transform:none;opacity:1}}
+
+.meter{margin-top:6px}
+.meter .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.meter b{font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.meter span{color:var(--muted);font-size:.85rem}
+.bar{height:12px;border-radius:99px;background:#0C1330;border:1px solid var(--line);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--blue),var(--lime));border-radius:99px;transition:width .5s ease}
+.bar.low i{background:linear-gradient(90deg,var(--warn),var(--err))}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.sz{border:1.5px solid var(--line);background:#0F1733;color:var(--ink);border-radius:12px;padding:8px 4px;text-align:center;transition:border-color .15s,background .15s}
+.sz b{display:block;font-family:var(--display);font-size:1rem}
+.sz span{display:block;font-size:.74rem;color:var(--muted)}
+.sz[aria-pressed="true"]{border-color:var(--blue);background:#13306B}
+.sz[disabled]{opacity:.4;cursor:not-allowed}
+.sz.flash{animation:flash .6s}
+@keyframes flash{0%{background:#5B2B2B}100%{background:#0F1733}}
+
+.feed{margin-top:14px;display:grid;gap:6px;min-height:92px}
+.feed p{font-size:.84rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px;animation:slide .4s ease}
+.feed p:first-child{color:var(--ink);border-color:var(--blue)}
+@keyframes slide{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.sim{font-size:.74rem;color:var(--muted);margin-top:8px}
+
+form.f{display:grid;gap:12px;margin-top:14px}
+@media(min-width:600px){form.f{grid-template-columns:1fr 1fr}form.f .full{grid-column:1/-1}}
+label.l{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:5px}
+.fi{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;background:#0C1330;color:var(--ink);transition:border-color .2s}
+.fi:focus{outline:none;border-color:var(--blue)}
+.fi.bad{border-color:var(--err)}
+.fi[disabled]{opacity:.5}
+.err{color:var(--err);font-size:.8rem;min-height:1.1em;margin-top:4px}
+.fmsg{font-size:.88rem;min-height:1.2em}
+.fmsg.bad{color:var(--err)}
+
+.ticket{margin-top:14px;border:1.5px dashed var(--lime);border-radius:16px;padding:16px;background:#101C14}
+.ticket h3{color:var(--lime);font-size:1rem}
+.ticket .code{font-family:var(--display);font-weight:800;font-size:1.8rem;letter-spacing:.08em;margin:6px 0}
+.ticket p{color:#C7E6CF;font-size:.9rem}
+.ticket .hold{margin-top:8px;font-weight:700;color:var(--warn)}
+.ticket .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ticket + .ticket{margin-top:10px}
+
+.note{margin-top:22px;font-size:.88rem;color:var(--muted);background:#0F1733;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.note b{color:var(--ink)}
+.note ul{padding-left:18px;margin-top:6px;display:grid;gap:3px}
+.reset{background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:.84rem;margin-top:14px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Halaman simulasi dari RECTA. Toko, produk, dan pembeli di sini hanya contoh. <a href="../">&larr; Kembali ke RECTA</a></div>
+<div class="wrap">
+  <div class="top"><div class="brand">TOKO CONTOH<small>EDISI TERBATAS</small></div><span class="drop-tag">DROP 01</span></div>
+
+  <section class="prod">
+    <div class="shot"><span class="tg">Foto contoh</span>
+      <svg viewBox="0 0 64 64" fill="none" stroke="#7FB0FF" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 8l-14 8 6 12 6-3v31h24V25l6 3 6-12-14-8c-2 4-6 6-10 6s-8-2-10-6z"/><path d="M26 30h12M26 36h8" stroke="#B6F36B"/></svg>
+    </div>
+    <div class="info">
+      <h1>Kaos Edisi Terbatas</h1>
+      <p>Hanya 30 potong dalam satu kali rilis. Tiap nomor WhatsApp boleh mengamankan maksimal 2 potong.</p>
+      <div class="price">Rp99.000<small>harga contoh</small></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <div class="state" id="state"></div>
+    <div id="live" hidden>
+      <div class="meter">
+        <div class="row"><b id="left">30</b><span id="leftTxt">tersisa dari 30</span></div>
+        <div class="bar" id="bar"><i id="barI"></i></div>
+      </div>
+      <div class="sizes" id="sizes" role="group" aria-label="Pilih ukuran"></div>
+      <div class="feed" id="feed" aria-label="Aktivitas pembeli"></div>
+      <p class="sim">Aktivitas pembeli lain di atas adalah simulasi.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="orderBox" hidden>
+    <h2 style="font-size:1.2rem">Amankan pesananmu</h2>
+    <form class="f" id="f" novalidate onsubmit="return false">
+      <div><label class="l" for="nama">Nama</label><input class="fi" id="nama" maxlength="60" autocomplete="off" placeholder="Contoh: Budi"><p class="err" id="e-nama"></p></div>
+      <div><label class="l" for="hp">Nomor WhatsApp</label><input class="fi" id="hp" inputmode="tel" maxlength="18" autocomplete="off" placeholder="Contoh: 0812 3456 7890"><p class="err" id="e-hp"></p></div>
+      <div><label class="l" for="qty">Jumlah (maks. 2)</label><select class="fi" id="qty"><option>1</option><option>2</option></select><p class="err"></p></div>
+      <div><label class="l">Ukuran terpilih</label><div class="fi" id="szShow" style="display:flex;align-items:center">Belum dipilih</div><p class="err" id="e-sz"></p></div>
+      <div class="full"><button class="btn btn-blue" id="buy" type="button">Amankan sekarang</button><p class="fmsg" id="msg" style="margin-top:8px"></p></div>
+    </form>
+    <div id="tickets"></div>
+  </section>
+
+  <div class="note">
+    <b>Cara kerja versi sungguhan:</b>
+    <ul>
+      <li>Stok disimpan di server, jadi dua pembeli tidak bisa mengambil potongan terakhir yang sama.</li>
+      <li>Satu nomor WhatsApp dibatasi jumlah belinya, dan pesanan yang tidak dibayar tepat waktu mengembalikan stok.</li>
+      <li>Pemilik toko menerima daftar pesanan rapi, bukan ratusan chat.</li>
+      <li>Batas per nomor tidak menjamin bebas dari bot. Untuk drop besar, perlu langkah tambahan seperti antrean atau verifikasi.</li>
+    </ul>
+    <p style="margin-top:8px">Pada halaman simulasi ini, semuanya berjalan di browser dan kembali awal saat halaman dimuat ulang.</p>
+  </div>
+  <button class="reset" id="reset" type="button" hidden>Ulangi simulasi dari awal</button>
+</div>
+
+<script>
+/* ===== KONFIGURASI: ubah bagian ini saja ===== */
+var TOKO = { nama: "Toko Contoh", wa: "6285188765083" };
+var SIZES = ["S","M","L","XL"];
+var AWAL  = { S:6, M:8, L:8, XL:8 };   // stok per ukuran
+var MAKS  = 2;                          // maksimal potong per nomor
+var HITUNG = 5;                         // detik hitung mundur
+/* ================================================ */
+var el = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+var phase, stock, picked, orders, nomorSudah, tStart, simT, cdT, holdT, feedLines, n;
+
+function total(){ return SIZES.reduce(function(a, s){ return a + stock[s]; }, 0); }
+function totalAwal(){ return SIZES.reduce(function(a, s){ return a + AWAL[s]; }, 0); }
+function normHp(v){ var d = String(v).replace(/[^\d]/g, ""); if (d.indexOf("0") === 0) d = "62" + d.slice(1); return d; }
+
+function init(){
+  clearTimeout(simT); clearInterval(cdT); clearInterval(holdT);
+  phase = "before"; stock = {}; SIZES.forEach(function(s){ stock[s] = AWAL[s]; });
+  picked = ""; orders = []; nomorSudah = {}; feedLines = []; n = 0; tStart = 0;
+  el("tickets").innerHTML = ""; el("msg").textContent = "";
+  ["nama","hp"].forEach(function(i){ el(i).value = ""; el(i).classList.remove("bad"); });
+  el("qty").value = "1";
+  ["e-nama","e-hp","e-sz"].forEach(function(i){ el(i).textContent = ""; });
+  render();
+}
+
+function render(){
+  var st = el("state"), live = el("live"), box = el("orderBox");
+  el("reset").hidden = phase === "before";
+  if (phase === "before"){
+    st.className = "state";
+    st.innerHTML = '<span class="lbl">Drop belum dibuka</span><div class="big">20.00</div><p style="color:var(--muted);max-width:40ch">Jadwal contoh: Sabtu pukul 20.00. Tekan tombol di bawah untuk mensimulasikan drop dimulai.</p><button class="btn btn-blue pulse" id="go" type="button">Mulai simulasi drop</button>';
+    el("go").addEventListener("click", mulai);
+    live.hidden = true; box.hidden = true;
+  } else if (phase === "count"){
+    st.className = "state";
+    live.hidden = true; box.hidden = true;
+  } else if (phase === "live"){
+    st.className = "state live";
+    st.innerHTML = '<span class="lbl">Drop sedang berlangsung</span><div class="big" id="clock">00:00</div>';
+    live.hidden = false; box.hidden = false;
+    renderStock();
+  } else {
+    var dt = Math.round((tEnd - tStart) / 1000);
+    st.className = "state sold";
+    st.innerHTML = '<span class="lbl">Habis</span><div class="big">Ludes</div><p style="color:var(--muted)">Semua ' + totalAwal() + ' potong terjual dalam ' + dt + ' detik.</p>' +
+      '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + TOKO.wa + '?text=' + encodeURIComponent("Halo " + TOKO.nama + ", saya ingin masuk daftar tunggu untuk drop berikutnya.") + '">Masuk daftar tunggu drop berikutnya</a>';
+    live.hidden = false; box.hidden = false;
+    renderStock();
+  }
+}
+
+function renderStock(){
+  var t = total(), a = totalAwal();
+  el("left").textContent = t;
+  el("leftTxt").textContent = "tersisa dari " + a;
+  el("barI").style.width = (t / a * 100) + "%";
+  el("bar").className = "bar" + (t / a < .25 ? " low" : "");
+  el("sizes").innerHTML = SIZES.map(function(s){
+    var out = stock[s] <= 0;
+    return '<button type="button" class="sz" id="sz-' + s + '" data-s="' + s + '" aria-pressed="' + (picked === s) + '"' + (out ? " disabled" : "") + '><b>' + s + '</b><span>' + (out ? "Habis" : stock[s] + " sisa") + '</span></button>';
+  }).join("");
+  if (picked && stock[picked] <= 0) picked = "";
+  el("szShow").textContent = picked ? "Ukuran " + picked : "Belum dipilih";
+  el("buy").disabled = phase !== "live";
+  ["nama","hp","qty"].forEach(function(i){ el(i).disabled = phase !== "live"; });
+  el("feed").innerHTML = feedLines.slice(0, 4).map(function(l){ return "<p>" + esc(l) + "</p>"; }).join("");
+}
+
+function mulai(){
+  phase = "count";
+  var c = HITUNG, st = el("state");
+  st.className = "state";
+  function tampil(){
+    st.innerHTML = '<span class="lbl">Drop dimulai dalam</span><div class="big cd" aria-label="' + c + ' detik">' + c + '</div>';
+  }
+  tampil(); render_hide();
+  cdT = setInterval(function(){
+    c--;
+    if (c <= 0){ clearInterval(cdT); buka(); } else tampil();
+  }, 1000);
+}
+function render_hide(){ el("live").hidden = true; el("orderBox").hidden = true; el("reset").hidden = false; }
+
+var tEnd = 0;
+function buka(){
+  phase = "live"; tStart = Date.now();
+  render();
+  tickClock();
+  cdT = setInterval(tickClock, 250);
+  simLoop();
+}
+function tickClock(){
+  var c = el("clock"); if (!c || phase !== "live") return;
+  var s = Math.floor((Date.now() - tStart) / 1000);
+  c.textContent = ("0" + Math.floor(s / 60)).slice(-2) + ":" + ("0" + (s % 60)).slice(-2);
+}
+
+/* simulasi pembeli lain */
+function simLoop(){
+  simT = setTimeout(function(){
+    if (phase !== "live") return;
+    var ada = SIZES.filter(function(s){ return stock[s] > 0; });
+    if (!ada.length) return;
+    var s = ada[Math.floor(Math.random() * ada.length)];
+    var q = stock[s] >= 2 && Math.random() < .3 ? 2 : 1;
+    stock[s] -= q; n++;
+    feedLines.unshift("Pembeli #" + (100 + n) + " mengamankan " + q + " x " + s);
+    selesaiBila();
+    if (phase === "live"){ renderStock(); kedip(s); simLoop(); }
+  }, 2200 + Math.random() * 2600);
+}
+function kedip(s){ var b = el("sz-" + s); if (b){ b.classList.add("flash"); } }
+
+function selesaiBila(){
+  if (total() > 0) return;
+  phase = "sold"; tEnd = Date.now();
+  clearTimeout(simT); clearInterval(cdT);
+  render();
+}
+
+/* pemesanan */
+document.addEventListener("click", function(e){
+  var b = e.target.closest(".sz");
+  if (!b || phase !== "live") return;
+  picked = b.getAttribute("data-s");
+  document.querySelectorAll(".sz").forEach(function(x){ x.setAttribute("aria-pressed", x === b); });
+  el("szShow").textContent = "Ukuran " + picked;
+  el("e-sz").textContent = "";
+});
+["nama","hp"].forEach(function(i){ el(i).addEventListener("input", function(){ el(i).classList.remove("bad"); el("e-" + i).textContent = ""; }); });
+
+function kode(){
+  var abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", k, dup;
+  do {
+    k = "DRP-"; for (var i = 0; i < 5; i++) k += abc.charAt(Math.floor(Math.random() * abc.length));
+    dup = orders.some(function(o){ return o.kode === k; });
+  } while (dup);
+  return k;
+}
+function beli(){
+  var m = el("msg"); m.className = "fmsg bad"; m.textContent = "";
+  if (phase !== "live"){ m.textContent = "Drop sudah selesai."; return; }
+  var nama = el("nama").value.trim(), hp = normHp(el("hp").value), q = parseInt(el("qty").value, 10), ok = true;
+  function bad(id, eid, t){ el(id).classList.add("bad"); el(eid).textContent = t; ok = false; }
+  if (nama.length < 2) bad("nama", "e-nama", "Isi namamu.");
+  if (!/^628\d{8,12}$/.test(hp)) bad("hp", "e-hp", "Nomor WhatsApp belum benar.");
+  else if (nomorSudah[hp]) bad("hp", "e-hp", "Nomor ini sudah mengamankan pesanan di drop ini.");
+  if (!picked){ el("e-sz").textContent = "Pilih ukuran dulu."; ok = false; }
+  if (!ok){ m.textContent = "Lengkapi data yang bertanda merah."; return; }
+  /* pemeriksaan stok dan pengurangan terjadi di satu langkah, jadi stok tidak bisa minus */
+  if (stock[picked] < q){
+    m.textContent = "Stok ukuran " + picked + " tinggal " + stock[picked] + ". Kurangi jumlah atau pilih ukuran lain.";
+    renderStock(); return;
+  }
+  stock[picked] -= q; nomorSudah[hp] = true;
+  var o = { kode: kode(), nama: nama, hp: hp, size: picked, qty: q, expire: Date.now() + 10 * 60 * 1000 };
+  orders.unshift(o);
+  feedLines.unshift("Kamu mengamankan " + q + " x " + picked + " (" + o.kode + ")");
+  m.className = "fmsg"; m.textContent = "";
+  el("nama").value = ""; el("hp").value = ""; el("qty").value = "1";
+  picked = "";
+  selesaiBila();
+  if (phase === "live") renderStock();
+  tiket();
+}
+el("buy").addEventListener("click", beli);
+
+function sisa(o){
+  var s = Math.max(0, Math.floor((o.expire - Date.now()) / 1000));
+  return ("0" + Math.floor(s / 60)).slice(-2) + ":" + ("0" + (s % 60)).slice(-2);
+}
+function tiket(){
+  el("tickets").innerHTML = orders.map(function(o){
+    var pesan = "Halo " + TOKO.nama + ", saya sudah mengamankan pesanan " + o.kode + ": " + o.qty + " x " + o.size + ". Atas nama " + o.nama + ". Mohon info cara pembayarannya.";
+    return '<div class="ticket"><h3>Pesanan diamankan</h3><div class="code">' + esc(o.kode) + '</div><p>' + o.qty + ' x ukuran ' + esc(o.size) + ' untuk ' + esc(o.nama) + '</p><p class="hold">Tahan stok: <span data-k="' + esc(o.kode) + '">' + sisa(o) + '</span></p><div class="acts"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + TOKO.wa + '?text=' + encodeURIComponent(pesan) + '">Konfirmasi lewat WhatsApp</a></div></div>';
+  }).join("");
+  clearInterval(holdT);
+  holdT = setInterval(function(){
+    document.querySelectorAll("[data-k]").forEach(function(sp){
+      var o = orders.filter(function(x){ return x.kode === sp.getAttribute("data-k"); })[0];
+      if (o) sp.textContent = sisa(o);
+    });
+  }, 1000);
+}
+
+el("reset").addEventListener("click", init);
+init();
+</script>
+</body>
+</html>
