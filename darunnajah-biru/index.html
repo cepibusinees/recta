@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draf Website Pondok Pesantren Darunnajah</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#12407F">
+<meta name="description" content="Draf awal website Pondok Pesantren Darunnajah. Isi masih contoh dan akan diganti dengan data dari pondok.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Rencana: hijau tua khas pesantren dengan aksen emas hangat; kartu bersih, banyak ruang napas, angka besar yang mudah dibaca. */
+:root{
+  --g9:#0B2E5C;--g8:#12407F;--g6:#1D5FBF;--g1:#E6EEFA;--g0:#F4F7FD;
+  --cream:#F8FAFD;--ink:#142033;--muted:#4F5D73;--line:#D8E2F0;--gold:#C79A3A;--gold-d:#8A6511;--wa:#25D366;--err:#B3261E;--ok:#0F6B3A;
+  --display:"Sora","Segoe UI",system-ui,sans-serif;--body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--body);font-size:16px;line-height:1.6;color:var(--ink);background:var(--cream);-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.ribbon{background:#0C1D36;color:#E6EDF8;font-size:.8rem;text-align:center;padding:8px 14px}
+.ribbon a{color:#F2D28A;font-weight:600;margin-left:6px;white-space:nowrap}
+
+header.bar{position:sticky;top:0;z-index:40;background:rgba(248,250,253,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:.95rem;color:var(--g9)}
+.brand svg{width:34px;height:34px;flex:none}
+.brand small{display:block;font-family:var(--body);font-weight:500;font-size:.68rem;color:var(--muted);letter-spacing:.04em}
+nav.main{display:none;gap:4px}
+nav.main a{text-decoration:none;font-size:.9rem;font-weight:500;padding:8px 12px;border-radius:999px;color:var(--ink);transition:background .2s}
+nav.main a:hover{background:var(--g1)}
+@media(min-width:820px){nav.main{display:flex}}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;border:2px solid transparent;font-weight:600;text-decoration:none;transition:transform .12s,filter .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-g{background:var(--g8);color:#fff}
+.btn-g:hover{background:var(--g9)}
+.btn-gold{background:var(--gold);color:#2A1D03}
+.btn-line{background:transparent;border-color:#fff;color:#fff}
+.btn-wa{background:var(--wa);color:#073B1B}
+.btn-sm{padding:9px 16px;font-size:.88rem}
+
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(160deg,var(--g9),var(--g8) 60%,#1A56A8)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.09;background-image:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,#fff 0 1px,transparent 1px 22px)}
+.hero .glow{position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,58,.38),transparent 70%);right:-90px;top:-80px;animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-40px,50px)}}
+.hero .wrap{position:relative;padding-top:54px;padding-bottom:64px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#7CC4F0;box-shadow:0 0 0 0 rgba(124,196,240,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(124,196,240,0)}100%{box-shadow:0 0 0 0 rgba(124,196,240,0)}}
+.hero h1{font-size:clamp(2rem,7.2vw,3.4rem);font-weight:800;letter-spacing:-.02em;margin-top:16px;max-width:15ch}
+.hero h1 em{font-style:normal;color:#F2D28A}
+.hero p{margin-top:14px;max-width:52ch;color:#DCE6F5;font-size:1.05rem}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.rise{opacity:0;transform:translateY(16px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+.rise.d1{animation-delay:.1s}.rise.d2{animation-delay:.25s}.rise.d3{animation-delay:.4s}.rise.d4{animation-delay:.55s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+.stats{margin-top:-30px;position:relative;z-index:2}
+.stats .grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:760px){.stats .grid4{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;text-align:center;box-shadow:0 10px 30px rgba(11,46,92,.08)}
+.stat b{display:block;font-family:var(--display);font-size:2rem;font-weight:800;color:var(--g8);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.82rem;color:var(--muted)}
+.note{font-size:.76rem;color:var(--muted);text-align:center;margin-top:8px}
+
+section.s{padding:56px 0 8px}
+.sec-head h2{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:800;color:var(--g9)}
+.sec-head p{color:var(--muted);margin-top:8px;max-width:58ch}
+.two{display:grid;gap:22px;margin-top:22px}
+@media(min-width:820px){.two{grid-template-columns:1.1fr .9fr;align-items:start}}
+.photo{aspect-ratio:4/3;border-radius:18px;position:relative;overflow:hidden;display:grid;place-items:center;
+  background:repeating-linear-gradient(135deg,rgba(18,64,127,.06) 0 14px,transparent 14px 28px),linear-gradient(160deg,#CFDDF2,#9CB8E0)}
+.photo svg{width:34%;opacity:.55}
+.tag{position:absolute;top:10px;left:10px;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.9);color:var(--g8);border-radius:999px;padding:3px 10px}
+.links{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:14px}
+.lk{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:600;color:var(--g8);transition:transform .2s,border-color .2s,box-shadow .2s}
+.lk small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+@media(hover:hover){.lk:hover{transform:translateY(-3px);border-color:var(--g6);box-shadow:0 10px 24px rgba(11,46,92,.1)}}
+
+.prog{display:grid;gap:12px;margin-top:22px}
+@media(min-width:640px){.prog{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.prog{grid-template-columns:repeat(4,1fr)}}
+.pc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;transition:transform .25s,box-shadow .25s}
+.pc i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--g1);color:var(--g8);font-style:normal;font-family:var(--display);font-weight:800;margin-bottom:10px}
+.pc h3{font-size:1.02rem;color:var(--g9)}
+.pc p{color:var(--muted);font-size:.9rem;margin-top:6px}
+@media(hover:hover){.pc:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(11,46,92,.1)}}
+
+.news{display:grid;gap:14px;margin-top:22px}
+@media(min-width:760px){.news{grid-template-columns:repeat(3,1fr)}}
+.nc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.nc .photo{border-radius:0;aspect-ratio:16/9}
+.nc .tx{padding:14px 16px 18px;display:grid;gap:6px}
+.nc time{font-size:.78rem;color:var(--gold-d);font-weight:600}
+.nc h3{font-size:1.02rem;color:var(--g9)}
+.nc p{font-size:.9rem;color:var(--muted)}
+
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+@media(min-width:760px){.gal{grid-template-columns:repeat(3,1fr)}}
+.gal .photo{aspect-ratio:1/1;border-radius:14px}
+.gal .photo:nth-child(2){background:repeating-linear-gradient(135deg,rgba(138,101,17,.07) 0 14px,transparent 14px 28px),linear-gradient(160deg,#F1E3BE,#DDBE78)}
+.gal .photo:nth-child(5){background:repeating-linear-gradient(135deg,rgba(138,101,17,.07) 0 14px,transparent 14px 28px),linear-gradient(160deg,#F1E3BE,#DDBE78)}
+
+.reg{background:linear-gradient(160deg,var(--g9),var(--g8));color:#fff;border-radius:22px;padding:26px 20px;margin-top:6px}
+.reg h2{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:800}
+.reg > p{color:#DCE6F5;margin-top:8px;max-width:56ch}
+.steps{list-style:none;padding:0;display:grid;gap:8px;margin-top:16px}
+@media(min-width:700px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:10px 12px;font-size:.9rem}
+.steps b{flex:none;width:26px;height:26px;border-radius:50%;background:#F2D28A;color:#3A2A05;display:grid;place-items:center;font-family:var(--display);font-size:.82rem}
+form.f{background:#fff;color:var(--ink);border-radius:16px;padding:18px;margin-top:18px;display:grid;gap:12px}
+@media(min-width:640px){form.f{grid-template-columns:1fr 1fr}form.f .full{grid-column:1/-1}}
+label.l{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:5px}
+.inp{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.inp:focus{outline:none;border-color:var(--g6);box-shadow:0 0 0 3px rgba(29,95,191,.15)}
+.inp.bad{border-color:var(--err)}
+textarea.inp{min-height:72px;resize:vertical}
+.err{color:var(--err);font-size:.8rem;min-height:1.1em;margin-top:4px}
+.fmsg{font-size:.88rem;min-height:1.2em}
+.fmsg.ok{color:var(--ok)}.fmsg.bad{color:var(--err)}
+.priv{font-size:.8rem;color:var(--muted)}
+
+.contact{display:grid;gap:14px;margin-top:22px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.ct{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.ct h3{color:var(--g9);font-size:1.05rem;margin-bottom:8px}
+.ct p{color:var(--muted);font-size:.95rem}
+footer{margin-top:56px;background:#0C1D36;color:#B8C6DB;padding:28px 0 90px;font-size:.88rem}
+footer b{color:#fff}
+
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);text-decoration:none}
+.fab svg{width:30px;height:30px}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ring 2.4s infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rise,.js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Draf awal untuk Pondok Pesantren Darunnajah. Tulisan, foto, dan berita masih contoh dan akan diganti dengan data dari pondok.</div>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Pondok Pesantren Darunnajah, ke atas">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#12407F"/><path d="M26.5 10.5a10 10 0 1 0 0 19 8 8 0 1 1 0-19z" fill="#F2D28A"/><path d="M11 30h18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>DARUNNAJAH<small>Pondok Pesantren</small></span>
+    </a>
+    <nav class="main" aria-label="Menu utama">
+      <a href="#tentang">Tentang</a><a href="#program">Program</a><a href="#berita">Berita</a><a href="#galeri">Galeri</a><a href="#kontak">Kontak</a>
+    </nav>
+    <a class="btn btn-g btn-sm" href="#daftar">Daftar</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="glow"></div>
+    <div class="wrap">
+      <span class="pill rise"><i></i>Info penerimaan santri baru (diisi pondok)</span>
+      <h1 class="rise d1">Mendidik generasi <em>berilmu</em> dan berakhlak.</h1>
+      <p class="rise d2">Pondok pesantren dengan kurikulum terpadu antara ilmu agama dan ilmu umum, dalam lingkungan asrama yang tertib dan kekeluargaan.</p>
+      <div class="cta rise d3">
+        <a class="btn btn-gold" href="#daftar">Daftar santri baru</a>
+        <a class="btn btn-line" href="#tentang">Kenali pesantren</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap stats rv">
+    <div class="grid4">
+      <div class="stat"><b>&mdash;</b><span>Tahun berdiri</span></div>
+      <div class="stat"><b>&mdash;</b><span>Santri</span></div>
+      <div class="stat"><b>&mdash;</b><span>Tenaga pengajar</span></div>
+      <div class="stat"><b>&mdash;</b><span>Jenjang pendidikan</span></div>
+    </div>
+    <p class="note">Angka akan diisi dari data resmi pondok.</p>
+  </div>
+
+  <section class="s" id="tentang">
+    <div class="wrap">
+      <div class="two">
+        <div class="rv">
+          <div class="sec-head">
+            <h2>Tentang pesantren</h2>
+            <p>Bagian ini memperkenalkan lembaga dengan bahasa yang hangat: siapa kami, apa yang kami tanamkan, dan bagaimana keseharian santri. Pengurus bisa mengganti teksnya kapan saja lewat panel admin.</p>
+          </div>
+          <div class="links">
+            <a class="lk" href="#tentang">Profil<small>Gambaran umum</small></a>
+            <a class="lk" href="#tentang">Sejarah<small>Perjalanan pondok</small></a>
+            <a class="lk" href="#tentang">Visi dan Misi<small>Arah dan tujuan</small></a>
+            <a class="lk" href="#kontak">Kontak<small>Hubungi pengurus</small></a>
+          </div>
+        </div>
+        <div class="photo rv"><span class="tag">Foto contoh</span><svg viewBox="0 0 64 64" fill="none" stroke="#12407F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 54h48M14 54V30M50 54V30M10 30h44M32 8c-6 6-14 8-18 12h36c-4-4-12-6-18-12zM28 54V42a4 4 0 0 1 8 0v12"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="program">
+    <div class="wrap">
+      <div class="sec-head rv"><h2>Program unggulan</h2><p>Contoh susunan program. Isinya akan diganti sesuai program resmi Darunnajah.</p></div>
+      <div class="prog">
+        <div class="pc rv"><i>1</i><h3>Tahfidz Al-Qur'an</h3><p>Setoran dan murajaah harian dengan pembimbing.</p></div>
+        <div class="pc rv"><i>2</i><h3>Kajian kitab</h3><p>Pendalaman fikih, akidah, dan akhlak secara bertahap.</p></div>
+        <div class="pc rv"><i>3</i><h3>Bahasa Arab dan Inggris</h3><p>Latihan percakapan dan pidato di lingkungan asrama.</p></div>
+        <div class="pc rv"><i>4</i><h3>Keterampilan</h3><p>Kegiatan pilihan seperti komputer, kepramukaan, dan olahraga.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="berita">
+    <div class="wrap">
+      <div class="sec-head rv"><h2>Berita terbaru</h2><p>Contoh tampilan berita. Pengurus bisa menulis dan memperbarui berita sendiri lewat halaman admin.</p></div>
+      <div class="news">
+        <article class="nc rv"><div class="photo"><span class="tag">Foto contoh</span></div><div class="tx"><time>Contoh, 12 November</time><h3>Wisuda tahfidz angkatan pertama</h3><p>Contoh ringkasan berita. Dua atau tiga kalimat yang menjelaskan isi kegiatan.</p></div></article>
+        <article class="nc rv"><div class="photo"><span class="tag">Foto contoh</span></div><div class="tx"><time>Contoh, 3 November</time><h3>Kunjungan silaturahim antarpesantren</h3><p>Contoh ringkasan berita. Pengurus bisa menambahkan foto dan tautan selengkapnya.</p></div></article>
+        <article class="nc rv"><div class="photo"><span class="tag">Foto contoh</span></div><div class="tx"><time>Contoh, 25 Oktober</time><h3>Pembukaan gelombang pendaftaran baru</h3><p>Contoh ringkasan berita. Info jadwal dan syarat tampil di halaman pendaftaran.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="galeri">
+    <div class="wrap">
+      <div class="sec-head rv"><h2>Galeri kegiatan</h2><p>Foto keseharian santri membantu wali menilai suasana pesantren sebelum datang.</p></div>
+      <div class="gal">
+        <div class="photo rv"><span class="tag">Foto contoh</span></div>
+        <div class="photo rv"><span class="tag">Foto contoh</span></div>
+        <div class="photo rv"><span class="tag">Foto contoh</span></div>
+        <div class="photo rv"><span class="tag">Foto contoh</span></div>
+        <div class="photo rv"><span class="tag">Foto contoh</span></div>
+        <div class="photo rv"><span class="tag">Foto contoh</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="daftar">
+    <div class="wrap">
+      <div class="reg rv">
+        <h2>Pendaftaran santri baru</h2>
+        <p>Isi data singkat, lalu kirim lewat WhatsApp ke panitia. Panitia akan menjawab syarat, jadwal, dan biaya.</p>
+        <ol class="steps">
+          <li><b>1</b><span>Isi formulir</span></li>
+          <li><b>2</b><span>Kirim lewat WhatsApp</span></li>
+          <li><b>3</b><span>Dikonfirmasi panitia</span></li>
+        </ol>
+        <form class="f" id="f" novalidate onsubmit="return false">
+          <div><label class="l" for="nama">Nama calon santri</label><input class="inp" id="nama" autocomplete="off" maxlength="80" placeholder="Contoh: Ahmad Fulan"><p class="err" id="e-nama"></p></div>
+          <div><label class="l" for="jenjang">Jenjang yang dituju</label>
+            <select class="inp" id="jenjang"><option>SD/MI</option><option selected>SMP/MTs</option><option>SMA/MA</option></select><p class="err"></p></div>
+          <div><label class="l" for="wali">Nama orang tua atau wali</label><input class="inp" id="wali" autocomplete="off" maxlength="80" placeholder="Contoh: Bapak Fulan"><p class="err" id="e-wali"></p></div>
+          <div><label class="l" for="hp">Nomor WhatsApp wali</label><input class="inp" id="hp" inputmode="tel" autocomplete="off" maxlength="18" placeholder="Contoh: 0812 3456 7890"><p class="err" id="e-hp"></p></div>
+          <div class="full"><label class="l" for="asal">Asal sekolah (boleh dikosongkan)</label><input class="inp" id="asal" autocomplete="off" maxlength="80" placeholder="Contoh: SDN 1 Contoh"></div>
+          <div class="full"><label class="l" for="cat">Pertanyaan atau catatan (boleh dikosongkan)</label><textarea class="inp" id="cat" maxlength="300" placeholder="Contoh: Mohon info biaya dan jadwal tes"></textarea></div>
+          <div class="full"><button class="btn btn-wa" id="kirim" type="button">Kirim lewat WhatsApp</button><p class="fmsg" id="msg" aria-live="polite" style="margin-top:8px"></p></div>
+          <p class="priv full">Situs ini tidak menyimpan data yang Anda isi. Data hanya dikirim lewat WhatsApp ke panitia. Pada draf ini, pesan terkirim ke nomor pengembang. Nomor panitia pondok dipasang saat versi final.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="kontak">
+    <div class="wrap">
+      <div class="sec-head rv"><h2>Kontak</h2></div>
+      <div class="contact">
+        <div class="ct rv"><h3>Alamat</h3><p>[Alamat lengkap pondok akan diisi dari data pondok.]</p></div>
+        <div class="ct rv"><h3>Layanan informasi</h3><p>[Jam layanan akan diisi pondok.] Pertanyaan cepat bisa lewat tombol WhatsApp di pojok layar.</p><p style="margin-top:12px"><a class="btn btn-g btn-sm" id="waKontak" href="#" target="_blank" rel="noopener">Chat panitia</a></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><b>Draf awal oleh RECTA.</b> Tampilan, warna, logo, foto, dan isi akan disesuaikan dengan Pondok Pesantren Darunnajah.</div></footer>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp panitia">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.4 8.5 3.4 15.4c0 2.4.7 4.7 1.9 6.6L3.2 29l7.2-1.9c1.8 1 3.8 1.5 5.6 1.5 7 0 12.6-5.5 12.6-12.4C28.6 8.5 23 3 16 3zm0 22.9c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.2 10.2 0 0 1-1.6-5.4C5.6 9.7 10.2 5.2 16 5.2s10.4 4.5 10.4 10.2S21.700 25.900 16 25.900zm5.700-7.600c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.200-.7.100a8.500 8.500 0 0 1-2.500-1.500 9.200 9.200 0 0 1-1.700-2.100c-.2-.3 0-.5.100-.6l.5-.5.300-.5c.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.400 3.600 3.600 0 0 0-1.100 2.700 6.200 6.200 0 0 0 1.300 3.300c.2.200 2.300 3.600 5.700 5 .8.3 1.400.5 1.900.7.800.2 1.500.2 2.100.1.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script>
+document.documentElement.className += " js";
+/* ===== KONFIGURASI: ubah bagian ini saja ===== */
+var PESANTREN = { nama: "Pondok Pesantren Darunnajah", wa: "6285188765083" };
+/* ================================================ */
+var el = function(id){ return document.getElementById(id); };
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* tautan WhatsApp umum */
+var umum = "https://wa.me/" + PESANTREN.wa + "?text=" + encodeURIComponent("Assalamualaikum, saya ingin bertanya tentang " + PESANTREN.nama + ".");
+el("fab").href = umum; el("waKontak").href = umum;
+
+/* form pendaftaran -> WhatsApp */
+function normHp(v){
+  var d = String(v).replace(/[^\d]/g, "");
+  if (d.indexOf("0") === 0) d = "62" + d.slice(1);
+  return d;
+}
+function setErr(id, inputId, text){
+  el(id).textContent = text || "";
+  el(inputId).classList.toggle("bad", !!text);
+}
+function validasi(){
+  var ok = true;
+  var nama = el("nama").value.trim(), wali = el("wali").value.trim(), hp = normHp(el("hp").value);
+  setErr("e-nama", "nama", nama.length < 3 ? "Isi nama calon santri." : "");
+  setErr("e-wali", "wali", wali.length < 3 ? "Isi nama orang tua atau wali." : "");
+  setErr("e-hp", "hp", /^628\d{8,12}$/.test(hp) ? "" : "Nomor WhatsApp belum benar. Contoh: 0812 3456 7890.");
+  if (nama.length < 3 || wali.length < 3 || !/^628\d{8,12}$/.test(hp)) ok = false;
+  return ok;
+}
+function pesan(){
+  var L = [];
+  L.push("Assalamualaikum, saya ingin mendaftarkan calon santri di " + PESANTREN.nama + ".");
+  L.push("");
+  L.push("Nama calon santri: " + el("nama").value.trim());
+  L.push("Jenjang: " + el("jenjang").value);
+  var asal = el("asal").value.trim(); if (asal) L.push("Asal sekolah: " + asal);
+  L.push("Nama wali: " + el("wali").value.trim());
+  L.push("WhatsApp wali: " + el("hp").value.trim());
+  var cat = el("cat").value.trim(); if (cat) L.push("Catatan: " + cat);
+  L.push("");
+  L.push("Mohon info syarat, jadwal, dan biaya pendaftaran. Terima kasih.");
+  return L.join("\n");
+}
+el("kirim").addEventListener("click", function(){
+  var m = el("msg");
+  if (!validasi()){ m.className = "fmsg bad"; m.textContent = "Lengkapi data yang bertanda merah dulu."; return; }
+  m.className = "fmsg ok"; m.textContent = "Membuka WhatsApp...";
+  window.open("https://wa.me/" + PESANTREN.wa + "?text=" + encodeURIComponent(pesan()), "_blank", "noopener");
+});
+["nama","wali","hp"].forEach(function(id){
+  el(id).addEventListener("input", function(){ el(id).classList.remove("bad"); var e = el("e-" + id); if (e) e.textContent = ""; });
+});
+
+/* muncul halus dan angka naik */
+(function(){
+  var items = document.querySelectorAll(".rv");
+  function countUp(box){
+    box.querySelectorAll("[data-n]").forEach(function(b){
+      var end = parseInt(b.getAttribute("data-n"), 10);
+      if (reduce){ b.textContent = end; return; }
+      var t0 = null, dur = 1200;
+      function step(t){
+        if (t0 === null) t0 = t;
+        var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+        b.textContent = Math.round(end * e);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  function showAll(){
+    items.forEach(function(n){ n.classList.add("in"); });
+    document.querySelectorAll("[data-n]").forEach(function(b){ if (b.textContent === "0") b.textContent = b.getAttribute("data-n"); });
+  }
+  if (!("IntersectionObserver" in window)){ showAll(); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(x){
+      if (x.isIntersecting){ x.target.classList.add("in"); if (x.target.querySelector("[data-n]")) countUp(x.target); io.unobserve(x.target); }
+    });
+  }, { threshold: .12 });
+  items.forEach(function(n){ io.observe(n); });
+  setTimeout(showAll, 5000);
+})();
+</script>
+</body>
+</html>
