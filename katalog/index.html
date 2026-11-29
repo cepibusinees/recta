@@ -56,6 +56,18 @@ header{border-bottom:1px solid var(--line)}
 @media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;scroll-margin-top:64px;transition:border-color .25s,box-shadow .25s,transform .25s}
 @media(hover:hover){.card:hover{border-color:#4A3C16;box-shadow:0 10px 34px rgba(0,0,0,.45),0 0 0 1px rgba(216,180,90,.08);transform:translateY(-2px)}}
+.ph{position:relative;border-radius:16px 16px 0 0;overflow:hidden;background:#111}
+.phs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.phs::-webkit-scrollbar{display:none}
+.slide{flex:none;width:100%;aspect-ratio:4/3;scroll-snap-align:center;position:relative}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide.fake{display:grid;place-items:center;background:
+  repeating-linear-gradient(135deg,rgba(216,180,90,.045) 0 14px,transparent 14px 28px),
+  radial-gradient(70% 80% at 50% 40%,#2A2210,#121110 75%)}
+.slide.fake svg{width:44%;max-width:170px;height:auto;opacity:.9;filter:drop-shadow(0 8px 24px rgba(216,180,90,.25))}
+.slide.fake .cap{position:absolute;left:14px;bottom:12px;font-size:.78rem;color:var(--muted)}
+.tag{position:absolute;top:12px;left:12px;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:rgba(12,12,14,.8);border:1px solid #4A3C16;border-radius:999px;padding:4px 10px}
+.pn{position:absolute;right:12px;bottom:12px;font-size:.74rem;font-weight:600;color:var(--ink);background:rgba(12,12,14,.78);border-radius:999px;padding:3px 10px}
 .head{display:flex;gap:14px;align-items:center;padding:18px 18px 0}
 .ico{flex:none;width:64px;height:64px;border-radius:14px;border:1px solid #4A3C16;background:#17140C;display:grid;place-items:center;transition:transform .3s}
 .card:hover .ico{transform:rotate(-4deg) scale(1.05)}
@@ -197,24 +209,26 @@ document.documentElement.className += " js";
 /* ===== KONFIGURASI: ubah bagian ini saja ===== */
 var STORE = { name: "Savelle Konveksi", wa: "6285188765083" };
 var SIZES = ["S","M","L","XL","XXL"];
-/* harga: isi angka (rupiah per potong) kalau sudah ditetapkan. null = tidak ditampilkan. */
+/* harga: isi angka (rupiah per potong) kalau sudah ditetapkan. null = tidak ditampilkan.
+   foto: daftar nama file di folder katalog/foto/, contoh ["foto/kaos-1.jpg","foto/kaos-2.jpg"].
+   Dibiarkan kosong [] = tampil gambar "Foto contoh". Foto yang gagal dimuat juga diganti gambar contoh. */
 var PRODUCTS = [
-  { id:"jersey", icon:"tee", nama:"Jersey", info:"Untuk olahraga dan komunitas.",
+  { id:"jersey", icon:"tee", nama:"Jersey", info:"Untuk olahraga dan komunitas.", foto:[],
     fitur:["Breathable","Lightweight","Quick dry"],
     model:["Sepak Bola","Futsal","Esports","Komunitas"],
     bahan:[], bahanInfo:"Pilihan material disesuaikan dengan kebutuhan tim.",
     custom:"Warna, motif, logo, nama tim, dan nomor punggung bebas ditentukan.", harga:null },
-  { id:"kaos", icon:"tee", nama:"Kaos", info:"Untuk komunitas, organisasi, event, dan seragam harian.",
+  { id:"kaos", icon:"tee", nama:"Kaos", info:"Untuk komunitas, organisasi, event, dan seragam harian.", foto:[],
     fitur:["Breathable","Soft & comfy","Durable"],
     model:["Reguler","Oversize","Polo Shirt","Lengan Panjang"],
     bahan:["Cotton Combed 20s (±180-200 gsm)","Cotton Combed 24s (±160-180 gsm)","Cotton Combed 30s (±140-160 gsm)","Cotton Combed 40s (±110-130 gsm)"],
     custom:"Warna, ukuran, motif, logo, dan desain bebas ditentukan.", harga:null },
-  { id:"kemeja", icon:"shirt", nama:"Kemeja & Baju Sholat", info:"Untuk kerja, organisasi, komunitas, dan ibadah.",
+  { id:"kemeja", icon:"shirt", nama:"Kemeja & Baju Sholat", info:"Untuk kerja, organisasi, komunitas, dan ibadah.", foto:[],
     fitur:["Bahan nyaman","Jahitan rapi","Tahan lama"],
     model:["Kemeja Formal","Kemeja Organisasi","Baju Koko Lengan Pendek","Baju Koko Lengan Panjang"],
     bahan:["Cotton Combed 20s","Cotton Combed 24s","Cotton Combed 30s","Cotton Combed 40s"],
     custom:"Model, warna, bordir atau sablon, logo, dan identitas organisasi bebas ditentukan.", harga:null },
-  { id:"jaket", icon:"jacket", nama:"Jaket & Hoodie", info:"Untuk aktivitas harian, organisasi, komunitas, dan event.",
+  { id:"jaket", icon:"jacket", nama:"Jaket & Hoodie", info:"Untuk aktivitas harian, organisasi, komunitas, dan event.", foto:[],
     fitur:["Hangat dan nyaman","Bahan berkualitas","Tahan lama"],
     model:["Jaket Varsity","Jaket Coach","Hoodie Pullover","Hoodie Zipper"],
     bahan:["Fleece","Baby Terry","Parasut","Taslan"],
@@ -259,6 +273,21 @@ function iconSvg(type){
   return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 8l-14 8 6 12 6-3v31h24V25l6 3 6-12-14-8c-2 4-6 6-10 6s-8-2-10-6z" '+s+'/></svg>';
 }
 
+/* Area foto: foto asli bila ada, kalau tidak gambar contoh */
+function fakeSlide(p){
+  return '<div class="slide fake">'+iconSvg(p.icon)+'<span class="cap">Contoh tampilan '+esc(p.nama)+'</span></div>';
+}
+function photoBlock(p){
+  var real = (p.foto || []).filter(function(f){ return typeof f === "string" && f; });
+  var slides = real.length
+    ? real.map(function(f, i){ return '<div class="slide"><img src="'+esc(f)+'" alt="'+esc(p.nama)+' foto '+(i+1)+'" loading="lazy" data-pid="'+p.id+'"></div>'; }).join("")
+    : fakeSlide(p);
+  return '<div class="ph" role="group" aria-label="Foto '+esc(p.nama)+'"><div class="phs" data-pid="'+p.id+'">'+slides+'</div>'
+    + (real.length ? '' : '<span class="tag">Foto contoh</span>')
+    + (real.length > 1 ? '<span class="pn" id="pn-'+p.id+'">1/'+real.length+'</span>' : '')
+    + '</div>';
+}
+
 function chipGroup(act, pid, list, cur){
   return list.map(function(v){
     return '<button type="button" class="chip" data-act="'+act+'" data-pid="'+pid+'" data-v="'+esc(v)+'" aria-pressed="'+(v===cur)+'">'+esc(v)+'</button>';
@@ -284,7 +313,7 @@ function renderGrid(){
     var bahan = p.bahan.length
       ? '<div><label class="lbl">Bahan</label><div class="chips" id="b-'+p.id+'">'+chipGroup("bahan", p.id, p.bahan, st.bahan)+'</div></div>'
       : '<p class="fine">'+esc(p.bahanInfo)+'</p>';
-    return '<article class="card rv" id="k-'+p.id+'"><div class="head"><div class="ico">'+iconSvg(p.icon)+'</div><div><h3>'+esc(p.nama)+'</h3><p>'+esc(p.info)+'</p></div></div><div class="body">'
+    return '<article class="card rv" id="k-'+p.id+'">'+photoBlock(p)+'<div class="head"><div class="ico">'+iconSvg(p.icon)+'</div><div><h3>'+esc(p.nama)+'</h3><p>'+esc(p.info)+'</p></div></div><div class="body">'
       + '<div class="feat">'+p.fitur.map(function(f){ return '<span>'+esc(f)+'</span>'; }).join("")+'</div>'
       + '<div><label class="lbl">Model</label><div class="chips" id="m-'+p.id+'">'+chipGroup("model", p.id, p.model, st.model)+'</div></div>'
       + bahan
@@ -435,6 +464,27 @@ document.addEventListener("click", function(e){
   } else if (act === "add"){ addToCart(pid); }
   else if (act === "del"){ cart.splice(parseInt(b.getAttribute("data-i"),10), 1); renderCart(); save(); }
 });
+
+/* foto gagal dimuat (nama salah atau file belum diunggah) -> ganti gambar contoh */
+document.addEventListener("error", function(e){
+  var t = e.target;
+  if (!t || t.tagName !== "IMG") return;
+  var p = prod(t.getAttribute("data-pid"));
+  if (!p) return;
+  var slide = t.parentNode, tmp = document.createElement("div");
+  tmp.innerHTML = fakeSlide(p);
+  slide.parentNode.replaceChild(tmp.firstChild, slide);
+  var ph = el("k-"+p.id).querySelector(".ph");
+  if (!ph.querySelector(".tag")){ var g = document.createElement("span"); g.className = "tag"; g.textContent = "Foto contoh"; ph.appendChild(g); }
+}, true);
+
+/* penghitung 1/3 saat foto digeser */
+document.addEventListener("scroll", function(e){
+  var t = e.target;
+  if (!t || !t.classList || !t.classList.contains("phs")) return;
+  var n = t.children.length, pn = el("pn-"+t.getAttribute("data-pid"));
+  if (pn && n > 1) pn.textContent = (Math.round(t.scrollLeft / t.clientWidth) + 1) + "/" + n;
+}, true);
 
 document.addEventListener("input", function(e){
   var t = e.target;
