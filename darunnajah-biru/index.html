@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Draf Website Pondok Pesantren Darunnajah</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#12407F">
+<meta name="theme-color" content="#0B2E5C">
 <meta name="description" content="Draf awal website Pondok Pesantren Darunnajah. Isi masih contoh dan akan diganti dengan data dari pondok.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,20 +28,23 @@ button{font:inherit;cursor:pointer}
 .ribbon{background:#0C1D36;color:#E6EDF8;font-size:.8rem;text-align:center;padding:8px 14px}
 .ribbon a{color:#F2D28A;font-weight:600;margin-left:6px;white-space:nowrap}
 
-header.bar{position:sticky;top:0;z-index:40;background:rgba(248,250,253,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.bar{position:sticky;top:0;z-index:40;background:rgba(11,46,92,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:.95rem;color:var(--g9)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:.95rem;color:#fff}
 .brand svg{width:34px;height:34px;flex:none}
-.brand small{display:block;font-family:var(--body);font-weight:500;font-size:.68rem;color:var(--muted);letter-spacing:.04em}
+.brand small{display:block;font-family:var(--body);font-weight:500;font-size:.68rem;color:#B8C6DB;letter-spacing:.04em}
 nav.main{display:none;gap:4px}
-nav.main a{text-decoration:none;font-size:.9rem;font-weight:500;padding:8px 12px;border-radius:999px;color:var(--ink);transition:background .2s}
-nav.main a:hover{background:var(--g1)}
+nav.main a{text-decoration:none;font-size:.9rem;font-weight:500;padding:8px 12px;border-radius:999px;color:#E6EDF8;transition:background .2s}
+nav.main a:hover{background:rgba(255,255,255,.12);color:#fff}
 @media(min-width:820px){nav.main{display:flex}}
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;border:2px solid transparent;font-weight:600;text-decoration:none;transition:transform .12s,filter .2s,background .2s}
 .btn:active{transform:scale(.97)}
 .btn-g{background:var(--g8);color:#fff}
 .btn-g:hover{background:var(--g9)}
-.btn-gold{background:var(--gold);color:#2A1D03}
+.btn-gold{background:#2563EB;color:#fff}
+.btn-gold:hover{background:#1D4ED8}
+.btn-hd{background:#fff;color:var(--g9)}
+.btn-hd:hover{background:#E6EEFA}
 .btn-line{background:transparent;border-color:#fff;color:#fff}
 .btn-wa{background:var(--wa);color:#073B1B}
 .btn-sm{padding:9px 16px;font-size:.88rem}
@@ -155,13 +158,13 @@ footer b{color:#fff}
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Pondok Pesantren Darunnajah, ke atas">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#12407F"/><path d="M26.5 10.5a10 10 0 1 0 0 19 8 8 0 1 1 0-19z" fill="#F2D28A"/><path d="M11 30h18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1D5FBF"/><path d="M26.5 10.5a10 10 0 1 0 0 19 8 8 0 1 1 0-19z" fill="#F2D28A"/><path d="M11 30h18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
       <span>DARUNNAJAH<small>Pondok Pesantren</small></span>
     </a>
     <nav class="main" aria-label="Menu utama">
       <a href="#tentang">Tentang</a><a href="#program">Program</a><a href="#berita">Berita</a><a href="#galeri">Galeri</a><a href="#kontak">Kontak</a>
     </nav>
-    <a class="btn btn-g btn-sm" href="#daftar">Daftar</a>
+    <a class="btn btn-hd btn-sm" href="#daftar">Daftar</a>
   </div>
 </header>
 
