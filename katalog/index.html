@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Katalog Savelle Konveksi Demo</title>
+<meta name="theme-color" content="#0C0C0E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Rencana: dunia hitam dan emas mengikuti identitas Savelle; kartu kategori dengan ikon garis emas, tanpa foto. */
+/* Dunia hitam dan emas mengikuti identitas Savelle; kartu kategori dengan ikon garis emas, tanpa foto. */
 :root{
   --bg:#0C0C0E;--card:#151517;--card2:#1B1B1E;--line:#2C2820;--ink:#F4F0E6;--muted:#A8A292;
   --gold:#D8B45A;--gold-deep:#A98531;--gold-ink:#1A1405;--wa:#25D366;--err:#FF8A7A;--ok:#7FD9A0;
@@ -17,25 +18,47 @@
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%;padding-bottom:84px;
+  background-image:radial-gradient(520px 320px at 85% -40px,rgba(216,180,90,.13),transparent 70%),radial-gradient(420px 260px at -10% 140px,rgba(216,180,90,.07),transparent 70%);background-repeat:no-repeat}
 .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
 h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance}
-button{font:inherit;cursor:pointer}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 header{border-bottom:1px solid var(--line)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
-.brand{font-family:var(--display);font-weight:800;letter-spacing:.28em;font-size:.95rem}
+.brand{font-family:var(--display);font-weight:800;letter-spacing:.28em;font-size:.95rem;display:flex;align-items:center;gap:12px}
+.brand i{display:block;width:3px;height:30px;background:linear-gradient(180deg,var(--gold),var(--gold-deep));border-radius:2px}
 .brand small{display:block;letter-spacing:.2em;font-weight:600;font-size:.62rem;color:var(--gold)}
-.demo{font-size:.75rem;font-weight:600;background:#2A2210;color:var(--gold);padding:4px 10px;border-radius:999px;border:1px solid #4A3C16}
-.intro{padding:32px 0 8px}
+.demo{font-size:.75rem;font-weight:600;background:#2A2210;color:var(--gold);padding:5px 11px;border-radius:999px;border:1px solid #4A3C16;text-decoration:none;transition:background .2s}
+.demo:hover{background:#3A2F14}
+
+.intro{padding:30px 0 6px}
+.kick{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
 .intro h1{font-size:clamp(1.7rem,6vw,2.6rem);font-weight:800;letter-spacing:-.01em}
 .intro h1 em{font-style:normal;color:var(--gold)}
 .intro p{color:var(--muted);margin-top:10px;max-width:58ch}
+.steps{list-style:none;padding:0;margin-top:20px;display:grid;gap:8px}
+@media(min-width:620px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:.92rem}
+.steps b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#251E0C;border:1px solid #4A3C16;color:var(--gold);font-family:var(--display);font-size:.85rem}
+
+.catnav{position:sticky;top:0;z-index:30;margin-top:18px;background:rgba(12,12,14,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.catnav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.catnav .wrap::-webkit-scrollbar{display:none}
+.catnav a{flex:none;color:var(--ink);text-decoration:none;font-size:.86rem;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;transition:border-color .2s,color .2s}
+.catnav a:hover{border-color:var(--gold);color:var(--gold)}
+.catnav a.cartlink{margin-left:auto;border-color:#4A3C16;color:var(--gold);display:inline-flex;align-items:center;gap:8px}
+.catnav .bdg{min-width:22px;height:22px;border-radius:11px;background:var(--gold);color:var(--gold-ink);font-size:.76rem;display:inline-grid;place-items:center;padding:0 6px}
+.bump{animation:bump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+
 .grid{display:grid;gap:16px;padding:22px 0 10px}
 @media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;scroll-margin-top:64px;transition:border-color .25s,box-shadow .25s,transform .25s}
+@media(hover:hover){.card:hover{border-color:#4A3C16;box-shadow:0 10px 34px rgba(0,0,0,.45),0 0 0 1px rgba(216,180,90,.08);transform:translateY(-2px)}}
 .head{display:flex;gap:14px;align-items:center;padding:18px 18px 0}
-.ico{flex:none;width:64px;height:64px;border-radius:14px;border:1px solid #4A3C16;background:#17140C;display:grid;place-items:center}
+.ico{flex:none;width:64px;height:64px;border-radius:14px;border:1px solid #4A3C16;background:#17140C;display:grid;place-items:center;transition:transform .3s}
+.card:hover .ico{transform:rotate(-4deg) scale(1.05)}
 .ico svg{width:40px;height:40px}
 .head h3{font-size:1.15rem}
 .head p{color:var(--muted);font-size:.9rem}
@@ -46,31 +69,55 @@ header{border-bottom:1px solid var(--line)}
 .price b{color:var(--ink)}
 label.lbl{font-size:.8rem;font-weight:600;color:var(--muted);display:block;margin-bottom:6px;letter-spacing:.02em}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:.88rem}
+.chip{border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.88rem;transition:border-color .15s,background .15s,color .15s,transform .1s}
+.chip:active{transform:scale(.96)}
 .chip[aria-pressed="true"]{border-color:var(--gold);background:#251E0C;color:var(--gold);font-weight:600}
-.sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.size{border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;background:var(--card2)}
-.size span{display:block;font-size:.78rem;font-weight:600;color:var(--muted)}
-.size input{width:100%;border:0;background:transparent;text-align:center;font:inherit;font-weight:600;font-size:1rem;padding:4px 0;color:var(--ink);font-variant-numeric:tabular-nums}
-input[type=text],input[type=date],textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;background:var(--card2);color:var(--ink)}
+
+.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px}
+.size{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--line);border-radius:12px;padding:5px 5px 5px 12px;background:var(--card2);transition:border-color .2s,background .2s}
+.size.on{border-color:#4A3C16;background:#1D1809}
+.size .sl{font-family:var(--display);font-weight:700;font-size:.95rem;color:var(--muted)}
+.size.on .sl{color:var(--gold)}
+.step{display:flex;align-items:center}
+.sb{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#222;color:var(--ink);font-size:1.15rem;line-height:1;display:grid;place-items:center;transition:background .15s,transform .1s}
+.sb:hover{background:#2E2A1C}
+.sb:active{transform:scale(.9)}
+.qin{width:42px;border:0;background:transparent;text-align:center;font:inherit;font-weight:600;font-size:1rem;padding:4px 0;color:var(--ink);font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.qin::-webkit-outer-spin-button,.qin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.cnt{font-size:.88rem;color:var(--muted)}
+.cnt.has{color:var(--gold);font-weight:600}
+
+input[type=text],input[type=date],textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;background:var(--card2);color:var(--ink);transition:border-color .2s}
+input[type=text]:focus,input[type=date]:focus,textarea:focus{border-color:var(--gold);outline:none}
 textarea{min-height:76px;resize:vertical}
 ::placeholder{color:#6F6A5C}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;border:2px solid transparent;font-weight:600;text-decoration:none}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:12px;border:2px solid transparent;font-weight:600;text-decoration:none;transition:transform .12s,filter .2s,opacity .2s}
+.btn:active{transform:scale(.97)}
 .btn-gold{background:linear-gradient(180deg,var(--gold),var(--gold-deep));color:var(--gold-ink)}
+.btn-gold::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg)}
+@media(hover:hover){.btn-gold:hover::after{animation:sheen .9s ease}}
+@keyframes sheen{to{left:130%}}
+.btn-gold.dim{filter:saturate(.5) brightness(.8)}
 .btn-wa{background:var(--wa);color:#073B1B}
 .btn-ghost{background:transparent;border-color:var(--gold);color:var(--gold)}
 .btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
 .msg{font-size:.85rem;color:var(--ok);min-height:1.2em}
 .msg.err{color:var(--err)}
-.cart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0 30px;display:grid;gap:16px}
+
+.cart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0 30px;display:grid;gap:16px;scroll-margin-top:64px}
+.cart .ch{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .cart h2{font-size:1.35rem}
-.empty{color:var(--muted)}
+.clear{background:none;border:0;color:var(--muted);font-size:.85rem;font-weight:600;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.clear.sure{color:var(--err)}
+.empty{color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:16px}
 .lines{display:grid;gap:10px}
 .line{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+.line.pop{animation:pop .5s cubic-bezier(.2,1.3,.4,1);border-color:var(--gold)}
+@keyframes pop{0%{opacity:0;transform:translateY(10px) scale(.97)}100%{opacity:1;transform:none}}
 .line b{font-weight:600}
 .line .sub{color:var(--muted);font-size:.88rem;grid-column:1/-1}
 .line .amt{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;color:var(--gold)}
-.line button{grid-column:2;justify-self:end;background:none;border:0;color:var(--err);font-size:.85rem;font-weight:600;padding:0}
+.line button{grid-column:2;justify-self:end;background:none;border:0;color:var(--err);font-size:.85rem;font-weight:600;padding:4px 0}
 .sum{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding-top:14px;font-variant-numeric:tabular-nums}
 .sum .tot{font-family:var(--display);font-weight:800;font-size:1.2rem;color:var(--gold)}
 .form{display:grid;gap:12px}
@@ -78,46 +125,75 @@ textarea{min-height:76px;resize:vertical}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 .fine{color:var(--muted);font-size:.85rem}
 footer{padding:10px 0 40px;color:var(--muted);font-size:.88rem}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.fab{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;transform:translate(-50%,120%);opacity:0;pointer-events:none;
+  display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;background:linear-gradient(180deg,var(--gold),var(--gold-deep));color:var(--gold-ink);font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,1.2,.4,1),opacity .25s;white-space:nowrap}
+.fab.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));z-index:50;transform:translate(-50%,14px);opacity:0;pointer-events:none;max-width:calc(100% - 32px);background:#201B0C;border:1px solid var(--gold);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:.88rem;box-shadow:0 10px 30px rgba(0,0,0,.55);transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap top">
-    <div class="brand">SAVELLE<small>KONVEKSI</small></div>
-    <a class="demo" href="../" style="text-decoration:none">Demo RECTA &larr; kembali</a>
+    <div class="brand"><i></i><div>SAVELLE<small>KONVEKSI</small></div></div>
+    <a class="demo" href="../">Demo RECTA &larr; kembali</a>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="intro">
-    <h1>Custom apparel <em>sesuai kebutuhan</em> tim dan organisasi Anda.</h1>
-    <p>Pilih kategori, model, dan bahan, isi jumlah per ukuran, lalu kirim daftar pesanan ke WhatsApp. Harga dan estimasi pengerjaan dikonfirmasi oleh tim kami.</p>
-  </section>
+<main>
+  <div class="wrap">
+    <section class="intro">
+      <span class="kick">Pesan custom tanpa ribet</span>
+      <h1>Custom apparel <em>sesuai kebutuhan</em> tim dan organisasi Anda.</h1>
+      <p>Pilih kategori, model, dan bahan, isi jumlah per ukuran, lalu kirim daftar pesanan ke WhatsApp. Harga dan estimasi pengerjaan dikonfirmasi oleh tim kami.</p>
+      <ol class="steps">
+        <li><b>1</b><span>Pilih produk dan model</span></li>
+        <li><b>2</b><span>Isi jumlah per ukuran</span></li>
+        <li><b>3</b><span>Kirim ke WhatsApp</span></li>
+      </ol>
+    </section>
+  </div>
 
-  <section class="grid" id="grid" aria-label="Kategori produk"></section>
+  <nav class="catnav" aria-label="Lompat ke kategori"><div class="wrap" id="catnav"></div></nav>
 
-  <section class="cart" id="cart" aria-live="polite">
-    <h2>Daftar pesanan</h2>
-    <div id="lines"></div>
-    <div class="sum" id="sum" hidden></div>
-    <form class="form" id="form" onsubmit="return false">
-      <div><label class="lbl" for="nama">Nama pemesan atau instansi</label><input type="text" id="nama" autocomplete="name" placeholder="Contoh: Komunitas Ranger"></div>
-      <div><label class="lbl" for="tgl">Dibutuhkan sebelum tanggal</label><input id="tgl" type="date"></div>
-      <div class="full"><label class="lbl" for="cat">Catatan (logo, nama dan nomor punggung, alamat kirim)</label><textarea id="cat" placeholder="Contoh: logo dada kiri, nama dan nomor di punggung"></textarea></div>
-    </form>
-    <div class="actions">
-      <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">Kirim ke WhatsApp</a>
-      <button class="btn btn-ghost" id="copyBtn" type="button">Salin pesan</button>
-    </div>
-    <p class="msg" id="copyMsg"></p>
-    <p class="fine">Harga belum ditampilkan. Tim kami akan mengirim penawaran setelah menerima daftar pesanan.</p>
-  </section>
+  <div class="wrap">
+    <section class="grid" id="grid" aria-label="Kategori produk"></section>
+
+    <section class="cart rv" id="cart" aria-live="polite">
+      <div class="ch"><h2>Daftar pesanan</h2><button class="clear" id="clearBtn" type="button" hidden>Kosongkan</button></div>
+      <div id="lines"></div>
+      <div class="sum" id="sum" hidden></div>
+      <form class="form" id="form" onsubmit="return false">
+        <div><label class="lbl" for="nama">Nama pemesan atau instansi</label><input type="text" id="nama" autocomplete="name" placeholder="Contoh: Komunitas Ranger"></div>
+        <div><label class="lbl" for="tgl">Dibutuhkan sebelum tanggal</label><input id="tgl" type="date"></div>
+        <div class="full"><label class="lbl" for="cat">Catatan (logo, nama dan nomor punggung, alamat kirim)</label><textarea id="cat" placeholder="Contoh: logo dada kiri, nama dan nomor di punggung"></textarea></div>
+      </form>
+      <div class="actions">
+        <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">Kirim ke WhatsApp</a>
+        <button class="btn btn-ghost" id="copyBtn" type="button">Salin pesan</button>
+      </div>
+      <p class="msg" id="copyMsg"></p>
+      <p class="fine">Harga belum ditampilkan. Tim kami akan mengirim penawaran setelah menerima daftar pesanan.</p>
+    </section>
+  </div>
 </main>
 
 <footer><div class="wrap">Halaman demo dibuat oleh RECTA. Isi katalog mengikuti katalog produk Savelle Konveksi.</div></footer>
 
+<a class="fab" id="fab" href="#cart" aria-hidden="true" tabindex="-1">Lihat pesanan <span id="fabN"></span></a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
+document.documentElement.className += " js";
 /* ===== KONFIGURASI: ubah bagian ini saja ===== */
 var STORE = { name: "Savelle Konveksi", wa: "6285188765083" };
 var SIZES = ["S","M","L","XL","XXL"];
@@ -146,10 +222,13 @@ var PRODUCTS = [
 ];
 /* ================================================ */
 
+var KEY = "recta-savelle-demo-v1";
 var cart = [];
 var sel = {};      // pilihan model dan bahan per kategori
+var lastAdded = -1, cartVisible = false, toastT = 0, clearT = 0;
 var rp = function(n){ return "Rp" + Math.round(n).toLocaleString("id-ID"); };
 var el = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function sumQty(q){ var t=0; for (var k in q) t += q[k]||0; return t; }
 function totalPcs(items){ return items.reduce(function(a,i){ return a + sumQty(i.qty); }, 0); }
 function prod(id){ return PRODUCTS.filter(function(p){ return p.id === id; })[0]; }
@@ -167,6 +246,11 @@ function calc(items){
   });
   return { pcs:pcs, hasPrice:ok, gross:gross };
 }
+function tglText(v){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || "");
+  if (!m) return v;
+  return new Date(+m[1], +m[2]-1, +m[3]).toLocaleDateString("id-ID", { day:"numeric", month:"long", year:"numeric" });
+}
 
 function iconSvg(type){
   var s = 'fill="none" stroke="#D8B45A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
@@ -177,30 +261,57 @@ function iconSvg(type){
 
 function chipGroup(act, pid, list, cur){
   return list.map(function(v){
-    return '<button type="button" class="chip" data-act="'+act+'" data-pid="'+pid+'" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+v+'</button>';
+    return '<button type="button" class="chip" data-act="'+act+'" data-pid="'+pid+'" data-v="'+esc(v)+'" aria-pressed="'+(v===cur)+'">'+esc(v)+'</button>';
   }).join("");
+}
+
+function renderNav(){
+  el("catnav").innerHTML = PRODUCTS.map(function(p){
+    return '<a href="#k-'+p.id+'">'+esc(p.nama)+'</a>';
+  }).join("") + '<a class="cartlink" href="#cart" id="navCart">Pesanan <span class="bdg" id="bdg">0</span></a>';
 }
 
 function renderGrid(){
   el("grid").innerHTML = PRODUCTS.map(function(p){
     var st = state(p.id);
     var sizes = SIZES.map(function(s){
-      return '<div class="size"><span>'+s+'</span><input type="number" inputmode="numeric" min="0" max="999" value="0" id="q-'+p.id+'-'+s+'" aria-label="Jumlah ukuran '+s+' untuk '+p.nama+'"></div>';
+      return '<div class="size" id="z-'+p.id+'-'+s+'"><span class="sl">'+s+'</span><div class="step">'
+        + '<button type="button" class="sb" data-act="dec" data-pid="'+p.id+'" data-s="'+s+'" aria-label="Kurangi ukuran '+s+' untuk '+esc(p.nama)+'">&minus;</button>'
+        + '<input class="qin" type="number" inputmode="numeric" min="0" max="999" value="0" data-pid="'+p.id+'" id="q-'+p.id+'-'+s+'" aria-label="Jumlah ukuran '+s+' untuk '+esc(p.nama)+'">'
+        + '<button type="button" class="sb" data-act="inc" data-pid="'+p.id+'" data-s="'+s+'" aria-label="Tambah ukuran '+s+' untuk '+esc(p.nama)+'">+</button>'
+        + '</div></div>';
     }).join("");
     var bahan = p.bahan.length
       ? '<div><label class="lbl">Bahan</label><div class="chips" id="b-'+p.id+'">'+chipGroup("bahan", p.id, p.bahan, st.bahan)+'</div></div>'
-      : '<p class="fine">'+p.bahanInfo+'</p>';
-    return '<article class="card"><div class="head"><div class="ico">'+iconSvg(p.icon)+'</div><div><h3>'+p.nama+'</h3><p>'+p.info+'</p></div></div><div class="body">'
-      + '<div class="feat">'+p.fitur.map(function(f){ return '<span>'+f+'</span>'; }).join("")+'</div>'
+      : '<p class="fine">'+esc(p.bahanInfo)+'</p>';
+    return '<article class="card rv" id="k-'+p.id+'"><div class="head"><div class="ico">'+iconSvg(p.icon)+'</div><div><h3>'+esc(p.nama)+'</h3><p>'+esc(p.info)+'</p></div></div><div class="body">'
+      + '<div class="feat">'+p.fitur.map(function(f){ return '<span>'+esc(f)+'</span>'; }).join("")+'</div>'
       + '<div><label class="lbl">Model</label><div class="chips" id="m-'+p.id+'">'+chipGroup("model", p.id, p.model, st.model)+'</div></div>'
       + bahan
-      + '<p class="fine">'+p.custom+'</p>'
-      + '<div><label class="lbl" for="w-'+p.id+'">Warna yang diinginkan</label><input type="text" id="w-'+p.id+'" placeholder="Contoh: hitam dengan aksen emas"></div>'
-      + '<div><label class="lbl">Jumlah per ukuran</label><div class="sizes">'+sizes+'</div></div>'
+      + '<p class="fine">'+esc(p.custom)+'</p>'
+      + '<div><label class="lbl" for="w-'+p.id+'">Warna yang diinginkan</label><input type="text" id="w-'+p.id+'" maxlength="80" placeholder="Contoh: hitam dengan aksen emas"></div>'
+      + '<div><label class="lbl">Jumlah per ukuran</label><div class="sizes">'+sizes+'</div><p class="cnt" id="c-'+p.id+'" style="margin-top:8px">Isi jumlah di salah satu ukuran.</p></div>'
       + '<p class="price">'+(p.harga != null ? '<b>'+rp(p.harga)+'</b> per potong' : 'Harga: <b>tanyakan lewat WhatsApp</b>')+'</p>'
-      + '<button type="button" class="btn btn-gold" data-act="add" data-pid="'+p.id+'">Tambah ke pesanan</button>'
+      + '<button type="button" class="btn btn-gold dim" id="a-'+p.id+'" data-act="add" data-pid="'+p.id+'">Tambah ke pesanan</button>'
       + '<p class="msg" id="ms-'+p.id+'"></p></div></article>';
   }).join("");
+}
+
+function readQty(pid){
+  var q = {}, any = false;
+  SIZES.forEach(function(s){
+    var v = parseInt(el("q-"+pid+"-"+s).value, 10);
+    v = isNaN(v) || v < 0 ? 0 : Math.min(v, 999);
+    q[s] = v; if (v) any = true;
+  });
+  return { q:q, any:any, n:sumQty(q) };
+}
+function updateCount(pid){
+  var r = readQty(pid), c = el("c-"+pid), b = el("a-"+pid);
+  SIZES.forEach(function(s){ el("z-"+pid+"-"+s).className = "size" + (r.q[s] ? " on" : ""); });
+  c.className = "cnt" + (r.any ? " has" : "");
+  c.textContent = r.any ? r.n + " pcs siap ditambahkan" : "Isi jumlah di salah satu ukuran.";
+  b.className = "btn btn-gold" + (r.any ? "" : " dim");
 }
 
 function sizesText(i){
@@ -225,19 +336,35 @@ function buildMessage(){
   if (c.hasPrice) L.push("Perkiraan bayar: "+rp(c.gross));
   var nama = el("nama").value.trim(), tgl = el("tgl").value, cat = el("cat").value.trim();
   if (nama) L.push("Nama: "+nama);
-  if (tgl) L.push("Dibutuhkan sebelum: "+tgl);
+  if (tgl) L.push("Dibutuhkan sebelum: "+tglText(tgl));
   if (cat) L.push("Catatan: "+cat);
   L.push("");
   L.push("Mohon info harga dan estimasi pengerjaannya. Terima kasih.");
   return L.join("\n");
 }
 
+function updateFab(){
+  var n = totalPcs(cart), f = el("fab"), show = n > 0 && !cartVisible;
+  el("bdg").textContent = n;
+  el("fabN").textContent = "(" + n + " pcs)";
+  f.className = "fab" + (show ? " show" : "");
+  f.setAttribute("aria-hidden", show ? "false" : "true");
+  f.tabIndex = show ? 0 : -1;
+}
+function bump(node){ node.classList.remove("bump"); void node.offsetWidth; node.classList.add("bump"); }
+function toast(t){
+  var x = el("toast"); x.textContent = t; x.className = "toast show";
+  clearTimeout(toastT); toastT = setTimeout(function(){ x.className = "toast"; }, 2300);
+}
+
 function renderCart(){
-  var box = el("lines"), sum = el("sum"), wa = el("waBtn");
+  var box = el("lines"), sum = el("sum"), wa = el("waBtn"), cl = el("clearBtn");
+  cl.hidden = !cart.length;
   if (!cart.length){
     box.innerHTML = '<p class="empty">Belum ada produk. Pilih model dan bahan, isi jumlah per ukuran, lalu tekan Tambah ke pesanan.</p>';
     sum.hidden = true;
     wa.setAttribute("aria-disabled","true"); wa.removeAttribute("href");
+    updateFab();
     return;
   }
   var c = calc(cart);
@@ -245,28 +372,51 @@ function renderCart(){
     var p = prod(i.pid), n = sumQty(i.qty);
     var det = i.model + (i.bahan ? " | " + i.bahan : "") + (i.warna ? " | " + i.warna : "");
     var amt = p.harga != null ? '<span class="amt">'+rp(n*p.harga)+'</span>' : '<span class="amt">'+n+' pcs</span>';
-    return '<div class="line"><b>'+p.nama+'</b>'+amt+'<span class="sub">'+det+'<br>'+sizesText(i)+' ('+n+' pcs)</span><button type="button" data-act="del" data-i="'+idx+'">Hapus</button></div>';
+    return '<div class="line'+(idx === lastAdded ? ' pop' : '')+'"><b>'+esc(p.nama)+'</b>'+amt+'<span class="sub">'+esc(det)+'<br>'+esc(sizesText(i))+' ('+n+' pcs)</span><button type="button" data-act="del" data-i="'+idx+'">Hapus</button></div>';
   }).join("") + '</div>';
+  lastAdded = -1;
   sum.hidden = false;
   sum.innerHTML = '<span>Total '+c.pcs+' pcs</span>' + (c.hasPrice ? '<span class="tot">'+rp(c.gross)+'</span>' : '<span class="fine">Harga menyusul</span>');
   wa.setAttribute("aria-disabled","false");
   wa.href = "https://wa.me/"+STORE.wa+"?text="+encodeURIComponent(buildMessage());
+  updateFab();
+}
+
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify({ cart:cart, nama:el("nama").value, tgl:el("tgl").value, cat:el("cat").value })); } catch(e){}
+}
+function load(){
+  try {
+    var d = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (!d) return;
+    if (Array.isArray(d.cart)) d.cart.forEach(function(i){
+      if (!i || !prod(i.pid)) return;
+      var q = {}, any = false;
+      SIZES.forEach(function(s){
+        var v = parseInt(i.qty && i.qty[s], 10);
+        v = isNaN(v) || v < 0 ? 0 : Math.min(v, 999);
+        q[s] = v; if (v) any = true;
+      });
+      if (any) cart.push({ pid:i.pid, model:String(i.model || "").slice(0,80), bahan:String(i.bahan || "").slice(0,80), warna:String(i.warna || "").slice(0,80), qty:q });
+    });
+    if (typeof d.nama === "string") el("nama").value = d.nama.slice(0,120);
+    if (typeof d.tgl === "string") el("tgl").value = d.tgl.slice(0,10);
+    if (typeof d.cat === "string") el("cat").value = d.cat.slice(0,600);
+  } catch(e){}
 }
 
 function addToCart(pid){
-  var q = {}, any = false;
-  SIZES.forEach(function(s){
-    var v = parseInt(el("q-"+pid+"-"+s).value, 10);
-    v = isNaN(v) || v < 0 ? 0 : v;
-    q[s] = v; if (v) any = true;
-  });
-  var m = el("ms-"+pid);
-  if (!any){ m.className = "msg err"; m.textContent = "Isi jumlah minimal satu ukuran."; return; }
-  var st = state(pid);
-  cart.push({ pid:pid, model:st.model, bahan:st.bahan, warna:el("w-"+pid).value.trim(), qty:q });
+  var r = readQty(pid), m = el("ms-"+pid);
+  if (!r.any){ m.className = "msg err"; m.textContent = "Isi jumlah minimal satu ukuran."; return; }
+  var st = state(pid), p = prod(pid);
+  cart.push({ pid:pid, model:st.model, bahan:st.bahan, warna:el("w-"+pid).value.trim(), qty:r.q });
+  lastAdded = cart.length - 1;
   SIZES.forEach(function(s){ el("q-"+pid+"-"+s).value = 0; });
+  updateCount(pid);
   m.className = "msg"; m.textContent = "Ditambahkan ke daftar pesanan.";
-  renderCart();
+  renderCart(); save();
+  bump(el("bdg"));
+  toast("Ditambahkan: " + p.nama + " - " + st.model + " (" + r.n + " pcs)");
 }
 
 document.addEventListener("click", function(e){
@@ -276,11 +426,39 @@ document.addEventListener("click", function(e){
   if (act === "model" || act === "bahan"){
     state(pid)[act] = b.getAttribute("data-v");
     b.parentNode.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c === b); });
+  } else if (act === "inc" || act === "dec"){
+    var inp = el("q-"+pid+"-"+b.getAttribute("data-s"));
+    var v = parseInt(inp.value, 10); if (isNaN(v)) v = 0;
+    v += act === "inc" ? 1 : -1;
+    inp.value = Math.max(0, Math.min(999, v));
+    updateCount(pid);
   } else if (act === "add"){ addToCart(pid); }
-  else if (act === "del"){ cart.splice(parseInt(b.getAttribute("data-i"),10), 1); renderCart(); }
+  else if (act === "del"){ cart.splice(parseInt(b.getAttribute("data-i"),10), 1); renderCart(); save(); }
 });
 
-["nama","tgl","cat"].forEach(function(id){ el(id).addEventListener("input", function(){ if (cart.length) renderCart(); }); });
+document.addEventListener("input", function(e){
+  var t = e.target;
+  if (t.classList && t.classList.contains("qin")) updateCount(t.getAttribute("data-pid"));
+});
+document.addEventListener("focusin", function(e){
+  if (e.target.classList && e.target.classList.contains("qin")) e.target.select();
+});
+
+["nama","tgl","cat"].forEach(function(id){
+  el(id).addEventListener("input", function(){ if (cart.length) renderCart(); save(); });
+});
+
+el("clearBtn").addEventListener("click", function(){
+  var b = el("clearBtn");
+  if (!b.classList.contains("sure")){
+    b.classList.add("sure"); b.textContent = "Yakin? Tekan lagi";
+    clearTimeout(clearT); clearT = setTimeout(function(){ b.classList.remove("sure"); b.textContent = "Kosongkan"; }, 3000);
+    return;
+  }
+  clearTimeout(clearT);
+  b.classList.remove("sure"); b.textContent = "Kosongkan";
+  cart = []; renderCart(); save();
+});
 
 el("copyBtn").addEventListener("click", function(){
   var m = el("copyMsg");
@@ -292,8 +470,30 @@ el("copyBtn").addEventListener("click", function(){
   } catch(err){ m.className = "msg err"; m.textContent = "Gagal menyalin. Gunakan tombol Kirim ke WhatsApp."; }
 });
 
+/* tanggal minimal = hari ini (waktu lokal) */
+(function(){
+  var d = new Date(), z = function(n){ return (n < 10 ? "0" : "") + n; };
+  el("tgl").min = d.getFullYear() + "-" + z(d.getMonth()+1) + "-" + z(d.getDate());
+})();
+
+renderNav();
 renderGrid();
+load();
 renderCart();
+
+/* muncul halus saat digulir, dengan jaring pengaman */
+(function(){
+  var items = document.querySelectorAll(".rv");
+  function showAll(){ items.forEach(function(n){ n.classList.add("in"); }); }
+  if (!("IntersectionObserver" in window)){ showAll(); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } });
+  }, { threshold:.08 });
+  items.forEach(function(n, i){ n.style.transitionDelay = (i % 2 ? 80 : 0) + "ms"; io.observe(n); });
+  setTimeout(showAll, 4000);
+  var co = new IntersectionObserver(function(es){ cartVisible = es[0].isIntersecting; updateFab(); }, { threshold:.15 });
+  co.observe(el("cart"));
+})();
 </script>
 </body>
 </html>
