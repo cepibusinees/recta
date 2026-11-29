@@ -44,7 +44,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(246,248,253,.92);backdro
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:.14em;text-decoration:none}
 .mark{width:38px;height:38px;display:block;flex:none}
-.logo span{color:var(--blue)}
+.logo .wm span{color:var(--blue)}
 .nav ul{display:none;list-style:none;padding:0;gap:26px}
 .nav ul a{text-decoration:none;font-weight:500;color:var(--muted)}
 .nav ul a:hover{color:var(--ink)}
@@ -143,13 +143,77 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 /* Tombol WA melayang */
 .fab{position:fixed;right:16px;bottom:16px;z-index:20;background:#25D366;color:#073B1B;font-weight:700;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 10px 24px -8px rgba(7,59,27,.5);display:flex;gap:8px;align-items:center}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* ===== Gerak dan tampilan tambahan ===== */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),#7FA3FF);z-index:30}
+header{transition:box-shadow .3s}
+header.scrolled{box-shadow:0 8px 24px -16px rgba(11,27,58,.5)}
+.hero{position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none}
+.hero::before{width:420px;height:420px;background:rgba(31,91,255,.22);top:-120px;right:-80px;animation:drift 14s ease-in-out infinite alternate}
+.hero::after{width:360px;height:360px;background:rgba(127,163,255,.28);bottom:-140px;left:-100px;animation:drift 18s ease-in-out infinite alternate-reverse}
+.hero .wrap{position:relative;z-index:1}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,30px) scale(1.15)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero .tag{animation:rise .7s both;border-radius:14px}
+.hero h1{animation:rise .7s .1s both}
+.hero p.lead{animation:rise .7s .22s both}
+.hero .actions{animation:rise .7s .34s both}
+.hero .mock{animation:rise .9s .3s both,bob 6s 1.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+#rot{display:inline-block;transition:opacity .28s,transform .28s}
+#rot.out{opacity:0;transform:translateY(-10px)}
+.mock{position:relative}
+.mock-item{animation:pop .5s both}
+.mock-item:nth-child(1){animation-delay:.9s}.mock-item:nth-child(2){animation-delay:1.05s}.mock-item:nth-child(3){animation-delay:1.2s}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.mock-cta{animation:pulse 2.4s 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 12px rgba(37,211,102,0)}}
+.notif{position:absolute;right:-6px;top:-22px;z-index:2;display:flex;gap:10px;align-items:center;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;box-shadow:0 16px 30px -14px rgba(11,27,58,.6);font-size:.82rem;animation:notif 7s 2s ease-in-out infinite;opacity:0}
+.notif i{width:10px;height:10px;border-radius:50%;background:#25D366;flex:none}
+.notif b{display:block;font-size:.84rem}.notif span{color:var(--muted)}
+@keyframes notif{0%{opacity:0;transform:translateX(30px)}8%,70%{opacity:1;transform:none}80%,100%{opacity:0;transform:translateX(30px)}}
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .7s}
+.btn-primary:hover::after{left:130%}
+.btn-ghost{transition:transform .15s,background .15s,color .15s}
+/* marquee */
+.marquee{overflow:hidden;background:var(--ink);color:#fff;border-block:1px solid #1B2C57}
+.marquee .track{display:flex;width:max-content;animation:scroll 34s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{padding:14px 28px;font-family:var(--display);font-weight:600;font-size:.95rem;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.marquee span::after{content:"";width:8px;height:8px;border-radius:2px;background:#7FA3FF;transform:rotate(45deg)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* kartu */
+.card,.price,.svc,.step{transition:transform .28s,box-shadow .28s,border-color .28s}
+.card:hover,.price:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(15,47,143,.55);border-color:var(--blue)}
+.svc:hover,.step:hover{transform:translateY(-4px);box-shadow:0 16px 30px -20px rgba(15,47,143,.5);border-color:var(--blue)}
+.svc .ic{transition:transform .3s}.svc:hover .ic{transform:rotate(-8deg) scale(1.1)}
+.price.best .badge{animation:pulse2 2.4s ease-in-out infinite}
+@keyframes pulse2{0%,100%{box-shadow:0 0 0 0 rgba(31,91,255,.5)}50%{box-shadow:0 0 0 9px rgba(31,91,255,0)}}
+.sec-head h2::after{content:"";display:block;width:56px;height:4px;border-radius:2px;background:var(--blue);margin-top:12px;transition:width .8s .2s}
+/* muncul saat digulir */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+.js .sec-head.rv:not(.in) h2::after{width:0}
+/* tombol WA */
+.fab{animation:fabin .6s 1.2s both}
+@keyframes fabin{from{opacity:0;transform:translateY(30px) scale(.8)}to{opacity:1;transform:none}}
+.fab::before{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid #25D366;animation:ring 2.6s ease-out infinite}
+@keyframes ring{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.5)}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .notif{opacity:1}
+}
 </style>
 </head>
 <body>
 
+<div class="progress" id="prog" aria-hidden="true"></div>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#atas" aria-label="RECTA beranda"><svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0B1B3A"/><path transform="translate(309.9 690.0) scale(0.62000 -0.62000)" d="M420 0 274 265H233V0H62V702H349Q432 702 490.5 673.0Q549 644 578.0 593.5Q607 543 607 481Q607 411 567.5 356.0Q528 301 451 278L613 0ZM233 386H339Q386 386 409.5 409.0Q433 432 433 474Q433 514 409.5 537.0Q386 560 339 560H233Z" fill="#fff"/><rect x="262" y="760" width="500" height="34" rx="0" fill="#1F5BFF"/><rect x="728" y="760" width="34" height="34" fill="#9CB8FF"/></svg>REC<span>TA</span></a>
+    <a class="logo" href="#atas" aria-label="RECTA beranda"><svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0B1B3A"/><path transform="translate(309.9 690.0) scale(0.62000 -0.62000)" d="M420 0 274 265H233V0H62V702H349Q432 702 490.5 673.0Q549 644 578.0 593.5Q607 543 607 481Q607 411 567.5 356.0Q528 301 451 278L613 0ZM233 386H339Q386 386 409.5 409.0Q433 432 433 474Q433 514 409.5 537.0Q386 560 339 560H233Z" fill="#fff"/><rect x="262" y="760" width="500" height="34" rx="0" fill="#1F5BFF"/><rect x="728" y="760" width="34" height="34" fill="#9CB8FF"/></svg><span class="wm">REC<span>TA</span></span></a>
     <ul>
       <li><a href="#proyek">Proyek</a></li>
       <li><a href="#layanan">Layanan</a></li>
@@ -165,7 +229,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <div class="wrap hero-grid">
       <div>
         <span class="tag">Jasa website dan sistem untuk pondok dan UMKM</span>
-        <h1>Usaha dan lembaga Anda tampil <em>rapi</em>, pesanan masuk lewat WhatsApp.</h1>
+        <h1>Usaha dan lembaga Anda tampil <span style="white-space:nowrap"><em id="rot">rapi</em>,</span> pesanan masuk lewat WhatsApp.</h1>
         <p class="lead">RECTA membuat website profil, katalog dengan pesan langsung ke WhatsApp, dan sistem pendataan yang sederhana dipakai. Harga dijelaskan di awal, hasilnya bisa dilihat sebelum Anda bayar penuh.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://wa.me/6285188765083?text=Halo%20RECTA%2C%20saya%20ingin%20konsultasi%20soal%20website." target="_blank" rel="noopener">Konsultasi gratis</a>
@@ -173,6 +237,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         </div>
       </div>
       <div class="mock" aria-hidden="true">
+        <div class="notif"><i></i><div><b>Pesanan baru</b><span>12 kaos oversize masuk</span></div></div>
         <div class="mock-bar"><i></i><i></i><i></i></div>
         <div class="mock-body">
           <div class="mock-title">Katalog Anda <b>Online</b></div>
@@ -186,6 +251,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       </div>
     </div>
   </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track"><span>Website profil</span><span>Katalog pesan via WhatsApp</span><span>Pendaftaran event</span><span>Sistem pendataan</span><span>Perawatan bulanan</span><span>Website profil</span><span>Katalog pesan via WhatsApp</span><span>Pendaftaran event</span><span>Sistem pendataan</span><span>Perawatan bulanan</span></div></div>
 
   <section id="proyek" class="alt">
     <div class="wrap">
@@ -338,5 +405,44 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <a class="fab" href="https://wa.me/6285188765083?text=Halo%20RECTA%2C%20saya%20ingin%20konsultasi." target="_blank" rel="noopener" aria-label="Chat WhatsApp RECTA">WhatsApp</a>
 
+<script>
+(function(){
+  var d=document, root=d.documentElement;
+  var reduce=window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* progress bar dan bayangan header */
+  var prog=d.getElementById("prog"), head=d.querySelector("header");
+  function onScroll(){
+    var h=root.scrollHeight-root.clientHeight;
+    if(prog) prog.style.width=(h>0?(root.scrollTop/h*100):0)+"%";
+    if(head) head.classList.toggle("scrolled", root.scrollTop>10);
+  }
+  addEventListener("scroll",onScroll,{passive:true}); onScroll();
+  /* kata berganti di judul */
+  var rot=d.getElementById("rot");
+  if(rot && !reduce){
+    var words=["rapi","profesional","modern","terhubung"], i=0;
+    setInterval(function(){
+      rot.classList.add("out");
+      setTimeout(function(){ i=(i+1)%words.length; rot.textContent=words[i]; rot.classList.remove("out"); },280);
+    },2600);
+  }
+  /* muncul saat digulir (tetap terlihat bila JS atau observer tidak ada) */
+  if(!reduce && "IntersectionObserver" in window){
+    root.classList.add("js");
+    var els=d.querySelectorAll(".card,.svc,.price,.step,.sec-head,.contact");
+    els.forEach(function(el){
+      el.classList.add("rv");
+      var sib=Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.style.transitionDelay=Math.min(sib,5)*80+"ms";
+    });
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    },{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+    els.forEach(function(el){ io.observe(el); });
+    /* jaring pengaman: tampilkan semua bila ada yang belum muncul setelah 4 detik */
+    setTimeout(function(){ els.forEach(function(el){ el.classList.add("in"); }); },4000);
+  }
+})();
+</script>
 </body>
 </html>
